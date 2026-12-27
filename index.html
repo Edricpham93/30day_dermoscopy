@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dermoscopy Mastery – Học, Ôn tập & Tự kiểm tra (30 Ngày)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-2: #eef3f9;
+    --primary: #0f4c81;
+    --primary-light: #1e6fb8;
+    --accent: #0d9488;
+    --warn: #d97706;
+    --danger: #dc2626;
+    --success: #16a34a;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #dce4ef;
+    --shadow: 0 4px 18px rgba(15, 76, 129, 0.08);
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    background: linear-gradient(135deg, #0b3961 0%, #0f4c81 55%, #0d9488 100%);
+    color: #fff;
+    padding: 20px 24px 16px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  }
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  header p {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+  .stats-pill {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .stat-chip {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  nav.tabs {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .tabs-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    overflow-x: auto;
+    gap: 4px;
+    padding: 0 16px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 13px 18px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.18s;
+  }
+  .tab-btn:hover { color: var(--primary); }
+  .tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    background: rgba(15, 76, 129, 0.04);
+  }
+  main {
+    max-width: 1180px;
+    margin: 22px auto 48px;
+    padding: 0 16px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .card h2, .card h3 {
+    margin-top: 0;
+    color: var(--primary);
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 16px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+  }
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 15px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-light); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { filter: brightness(1.08); }
+  .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
+  .btn-outline:hover { background: var(--surface-2); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-warn { background: var(--warn); color: #fff; }
+  .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+  .b-blue { background: #dbeafe; color: #1e40af; }
+  .b-teal { background: #ccfbf1; color: #115e59; }
+  .b-amber { background: #fef3c7; color: #92400e; }
+  .b-red { background: #fee2e2; color: #991b1b; }
+  .b-purple { background: #ede9fe; color: #5b21b6; }
+
+  .progress-wrap {
+    background: var(--surface-2);
+    border-radius: 999px;
+    height: 12px;
+    overflow: hidden;
+    margin: 8px 0 4px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  /* Knowledge Accordion / Topic Cards */
+  .topic-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .topic-pill {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--text);
+  }
+  .topic-pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .info-box {
+    background: var(--surface-2);
+    border-left: 4px solid var(--primary);
+    padding: 12px 14px;
+    border-radius: 0 8px 8px 0;
+    margin: 10px 0;
+  }
+  .info-box.warn { border-left-color: var(--warn); background: #fffbeb; }
+  .info-box.teal { border-left-color: var(--accent); background: #f0fdfa; }
+
+  /* Search & Table */
+  .search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  input[type="text"], select {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.92rem;
+    background: #fff;
+    color: var(--text);
+  }
+  input[type="text"] { flex: 1; min-width: 220px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-2);
+    color: var(--primary);
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fafcff; }
+
+  /* 30-day schedule */
+  .day-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    margin-bottom: 10px;
+    transition: 0.15s;
+  }
+  .day-item.done {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+  }
+  .day-check {
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    cursor: pointer;
+    accent-color: var(--success);
+  }
+  .day-meta {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Flashcard */
+  .flash-stage {
+    perspective: 1000px;
+    max-width: 680px;
+    margin: 18px auto;
+  }
+  .flashcard {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    min-height: 270px;
+    padding: 28px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .flashcard:hover { box-shadow: 0 8px 28px rgba(15, 76, 129, 0.14); }
+  .flash-tag {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+  }
+  .flash-side {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .flash-q {
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 12px 0;
+  }
+  .flash-a {
+    font-size: 1rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .flash-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  /* Quiz */
+  .quiz-box {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .opt-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 12px 15px;
+    margin-bottom: 9px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { background: var(--surface-2); border-color: var(--primary-light); }
+  .opt-btn.correct { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 600; }
+  .opt-btn.wrong { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+  .explain-box {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+  }
+  /* Atlas & Images */
+  .atlas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .atlas-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .atlas-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(15, 76, 129, 0.14);
+  }
+  .atlas-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    display: block;
+    background: #0f172a;
+  }
+  .atlas-cap {
+    padding: 9px 11px;
+    font-size: 0.84rem;
+  }
+  .atlas-cap b { color: var(--primary); display: block; margin-bottom: 2px; }
+  .q-img-wrap, .fc-img-wrap {
+    margin: 10px 0 12px;
+    text-align: center;
+  }
+  .q-img-wrap img, .fc-img-wrap img {
+    max-width: 100%;
+    max-height: 230px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    cursor: zoom-in;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  }
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.9);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    flex-direction: column;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 92vw;
+    max-height: 80vh;
+    border-radius: 10px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.5);
+  }
+  .lightbox-cap {
+    color: #f8fafc;
+    margin-top: 12px;
+    font-size: 0.96rem;
+    text-align: center;
+    max-width: 720px;
+  }
+  @media (max-width: 640px) {
+    header h1 { font-size: 1.15rem; }
+    .flash-q { font-size: 1.05rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>🔬 Dermoscopy Mastery (30 Ngày)</h1>
+      <p>Hệ thống hóa kiến thức • Ôn tập Flashcard • Tự kiểm tra lâm sàng dành cho Bác sĩ Da liễu</p>
+    </div>
+    <div class="stats-pill">
+      <div class="stat-chip" id="hdr-days">Lộ trình: 0/30 ngày</div>
+      <div class="stat-chip" id="hdr-cards">Flashcard thuộc: 0/24</div>
+      <div class="stat-chip" id="hdr-quiz">Điểm cao nhất: --</div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="learn">1. Hệ thống kiến thức</button>
+    <button class="tab-btn" data-tab="lookup">2. Tra cứu dấu hiệu</button>
+    <button class="tab-btn" data-tab="schedule">3. Lộ trình 30 ngày</button>
+    <button class="tab-btn" data-tab="flashcards">4. Ôn tập Flashcard</button>
+    <button class="tab-btn" data-tab="quiz">5. Tự kiểm tra (20 câu)</button>
+    <button class="tab-btn" data-tab="atlas">6. Atlas hình ảnh</button>
+  </div>
+</nav>
+
+<main>
+  <!-- TAB 1: HỆ THỐNG KIẾN THỨC -->
+  <section id="tab-learn" class="panel active">
+    <div class="topic-nav" id="topic-pills"></div>
+    <div id="topic-content"></div>
+  </section>
+
+  <!-- TAB 2: TRA CỨU DẤU HIỆU -->
+  <section id="tab-lookup" class="panel">
+    <div class="card">
+      <h2>Tra cứu nhanh Dấu hiệu Dermoscopy / Trichoscopy / Onychoscopy</h2>
+      <div class="search-row">
+        <input type="text" id="lookup-search" placeholder="Nhập tên dấu hiệu hoặc bệnh (vd: chấm than, vảy ống, arborizing, Wickham, comma...)">
+        <select id="lookup-cat">
+          <option value="all">Tất cả nhóm</option>
+          <option value="U sắc tố">U sắc tố (Nevi / Melanoma)</option>
+          <option value="U không hắc tố">U không hắc tố (BCC / SCC / SK)</option>
+          <option value="Da liễu tổng quát">Da liễu tổng quát (Inflammo / Nhiễm)</option>
+          <option value="Trichoscopy">Trichoscopy (Rụng tóc)</option>
+          <option value="Onychoscopy">Onychoscopy (Móng)</option>
+        </select>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22%">Dấu hiệu</th>
+              <th style="width:16%">Nhóm</th>
+              <th style="width:24%">Bệnh lý gợi ý</th>
+              <th style="width:38%">Mô tả & Ý nghĩa lâm sàng / Mô bệnh học</th>
+            </tr>
+          </thead>
+          <tbody id="lookup-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: LỘ TRÌNH 30 NGÀY -->
+  <section id="tab-schedule" class="panel">
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <h2 style="margin-bottom:4px;">Lộ trình học 30 ngày (30–60 phút/ngày)</h2>
+          <span style="color:var(--muted); font-size:0.9rem;">Tích chọn mỗi ngày sau khi hoàn thành. Tiến độ được lưu tự động trên trình duyệt.</span>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="resetSchedule()">Đặt lại tiến độ</button>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="sched-bar"></div></div>
+      <div id="sched-label" style="font-size:0.86rem; font-weight:600; color:var(--primary); margin-bottom:12px;">0 / 30 ngày (0%)</div>
+      <div class="topic-nav" id="week-filters">
+        <button class="topic-pill active" data-week="all">Tất cả (30 ngày)</button>
+        <button class="topic-pill" data-week="1">Tuần 1: Nền tảng</button>
+        <button class="topic-pill" data-week="2">Tuần 2: U da</button>
+        <button class="topic-pill" data-week="3">Tuần 3: Da liễu tổng quát</button>
+        <button class="topic-pill" data-week="4">Tuần 4: Tóc & Móng</button>
+      </div>
+      <div id="schedule-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: FLASHCARD -->
+  <section id="tab-flashcards" class="panel">
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+        <h2 style="margin:0;">Ôn tập chủ động với Flashcards</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <select id="fc-filter" onchange="filterFlashcards()">
+            <option value="all">Tất cả (24 thẻ)</option>
+            <option value="U sắc tố">U sắc tố</option>
+            <option value="U không hắc tố">U không hắc tố</option>
+            <option value="Da liễu tổng quát">Da liễu tổng quát</option>
+            <option value="Trichoscopy">Trichoscopy</option>
+            <option value="Onychoscopy">Onychoscopy</option>
+            <option value="unmastered">Chỉ thẻ chưa thuộc</option>
+          </select>
+          <button class="btn btn-outline btn-sm" onclick="shuffleFlashcards()">Xáo trộn thẻ</button>
+        </div>
+      </div>
+
+      <div class="flash-stage">
+        <div class="flashcard" id="flashcard-el" onclick="flipCard()">
+          <span class="badge b-blue flash-tag" id="fc-cat">Chuyên đề</span>
+          <span class="flash-side" id="fc-side">Mặt trước (Nhấp để lật)</span>
+          <div id="fc-body"></div>
+        </div>
+        <div class="flash-controls">
+          <button class="btn btn-outline" onclick="prevCard()">← Trước</button>
+          <button class="btn btn-warn" onclick="markCard(false)">Cần ôn lại</button>
+          <button class="btn btn-success" onclick="markCard(true)">✓ Đã thuộc</button>
+          <button class="btn btn-primary" onclick="nextCard()">Tiếp →</button>
+        </div>
+        <p id="fc-counter" style="text-align:center; color:var(--muted); font-size:0.88rem; margin-top:10px;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: TỰ KIỂM TRA -->
+  <section id="tab-quiz" class="panel">
+    <div class="quiz-box">
+      <div class="card" id="quiz-setup">
+        <h2>Tự kiểm tra kiến thức lâm sàng Dermoscopy</h2>
+        <p style="color:var(--muted);">Các câu hỏi tình huống mô phỏng thực hành phòng khám da liễu (kèm giải thích chi tiết và trích dẫn tài liệu).</p>
+        <div class="search-row" style="align-items:center;">
+          <select id="quiz-cat">
+            <option value="all">Tất cả chuyên đề (20 câu)</option>
+            <option value="U sắc tố & Không hắc tố">U sắc tố & Không hắc tố</option>
+            <option value="Da liễu tổng quát">Da liễu tổng quát</option>
+            <option value="Trichoscopy">Trichoscopy (Rụng tóc)</option>
+            <option value="Onychoscopy">Onychoscopy (Móng)</option>
+          </select>
+          <button class="btn btn-primary" onclick="startQuiz()">Bắt đầu làm bài</button>
+        </div>
+      </div>
+
+      <div class="card" id="quiz-active" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span class="badge b-teal" id="q-cat-badge">Chuyên đề</span>
+          <span style="font-weight:700; color:var(--primary);" id="q-progress">Câu 1 / 20</span>
+        </div>
+        <h3 id="q-text" style="color:var(--text); font-size:1.08rem; margin-bottom:14px;"></h3>
+        <div id="q-img-box" class="q-img-wrap" style="display:none;"></div>
+        <div id="q-options"></div>
+        <div id="q-explain" class="explain-box" style="display:none;"></div>
+        <div style="margin-top:14px; display:flex; justify-content:flex-end;">
+          <button class="btn btn-primary" id="q-next-btn" style="display:none;" onclick="nextQuestion()">Câu tiếp theo →</button>
+        </div>
+      </div>
+
+      <div class="card" id="quiz-result" style="display:none; text-align:center;">
+        <h2>Kết quả tự kiểm tra</h2>
+        <div style="font-size:2.4rem; font-weight:800; color:var(--primary); margin:10px 0;" id="q-score-big">0 / 20</div>
+        <p id="q-feedback" style="font-size:1rem; max-width:560px; margin:0 auto 18px;"></p>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="startQuiz()">Làm lại bài thi</button>
+          <button class="btn btn-outline" onclick="showQuizSetup()">Chọn chuyên đề khác</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: ATLAS HÌNH ẢNH -->
+  <section id="tab-atlas" class="panel">
+    <div class="card">
+      <h2>Atlas Chẩn Đoán Phân Biệt & Phân Tích Dấu Hiệu (31 bệnh lý – 7 nhóm)</h2>
+      <p style="color:var(--muted); margin-top:0;">Các hình ảnh tiêu biểu được sắp xếp theo <b>nhóm bệnh lý chẩn đoán phân biệt</b>, gắn trực tiếp với <b>phân tích dấu hiệu</b> và <b>điểm phân biệt then chốt</b>. Nhấp vào ảnh để phóng to.</p>
+      <div class="topic-nav" id="atlas-filters">
+        <button class="topic-pill active" data-acat="all">Tất cả 7 nhóm (31 ảnh)</button>
+        <button class="topic-pill" data-acat="g1">1. Sắc tố & U mạch</button>
+        <button class="topic-pill" data-acat="g2">2. U không hắc tố</button>
+        <button class="topic-pill" data-acat="g3">3. Hồng ban tróc vảy</button>
+        <button class="topic-pill" data-acat="g4">4. Mặt, U hạt, Sắc tố & Nhiễm</button>
+        <button class="topic-pill" data-acat="g5">5. Rụng tóc không sẹo</button>
+        <button class="topic-pill" data-acat="g6">6. Rụng tóc có sẹo</button>
+        <button class="topic-pill" data-acat="g7">7. Bệnh lý móng</button>
+      </div>
+      <div id="atlas-groups-wrap"></div>
+    </div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lb-img" src="" alt="">
+  <div class="lightbox-cap" id="lb-cap"></div>
+  <div style="color:#94a3b8; font-size:0.82rem; margin-top:6px;">Nhấp vào bất kỳ đâu để đóng</div>
+</div>
+
+<script>
+// ==================== DATA: 6 CHUYÊN ĐỀ HỆ THỐNG HÓA ====================
+const TOPICS = [
+  {
+    id: 'foundation',
+    title: '1. Nền tảng & Thuật toán 2 bước',
+    html: `
+      <div class="card">
+        <h2>Nền tảng kỹ thuật & Ngôn ngữ Dermoscopy</h2>
+        <div class="grid-2">
+          <div class="info-box">
+            <strong>Ánh sáng & Tiếp xúc:</strong><br>
+            • <b>Không phân cực (cần dung dịch tiếp xúc):</b> nhìn rõ nút sừng giả nang (milia-like cysts), lỗ giả nang (comedo-like openings) của dày sừng tiết bã, vảy bề mặt.<br>
+            • <b>Phân cực (không cần tiếp xúc):</b> triệt tiêu phản xạ sừng, nhìn rõ vi mạch máu, đường trắng sáng (shiny white lines), ban đỏ quanh nang tóc.
+          </div>
+          <div class="info-box teal">
+            <strong>Độ sâu melanin quyết định màu sắc:</strong><br>
+            • <b>Đen:</b> lớp sừng / thượng bì nông.<br>
+            • <b>Nâu sáng – Nâu sẫm:</b> lớp đáy thượng bì / nhú bì nông.<br>
+            • <b>Xám – Xanh:</b> trung bì nhú / trung bì lưới.<br>
+            • <b>Đỏ / Tím:</b> mạch máu / xuất huyết.<br>
+            • <b>Trắng:</b> xơ hóa, sẹo, keratin đặc.
+          </div>
+        </div>
+        <h3>Thuật toán 2 bước (Two-Step Algorithm)</h3>
+        <ol>
+          <li><b>Bước 1 – Phân biệt tổn thương Hắc tố vs Không hắc tố:</b> Tìm mạng lưới sắc tố (pigment network), chấm/cầu tụ cụm, vệt tỏa tia (streaks), mẫu hình song song ở lòng bàn tay/chân, hoặc màu xanh đồng nhất. Nếu <i>không có</i>, kiểm tra tiêu chuẩn của Dày sừng tiết bã, BCC, U mạch máu, Dermatofibroma.</li>
+          <li><b>Bước 2 – Nếu là Hắc tố, phân biệt Lành tính vs Nghi ngờ Melanoma:</b> Áp dụng <i>Pattern Analysis</i> hoặc <b>3-Point Checklist</b> (chỉ cần ≥ 2/3 tiêu chuẩn → sinh thiết/cắt bỏ):
+            <ul>
+              <li>Bất đối xứng về màu sắc và cấu trúc trên 2 trục vuông góc.</li>
+              <li>Mạng lưới sắc tố không điển hình (đường lưới dày, lỗ lưới không đều).</li>
+              <li>Cấu trúc xanh – trắng (blue-white structures).</li>
+            </ul>
+          </li>
+        </ol>
+      </div>`
+  },
+  {
+    id: 'melanocytic',
+    title: '2. Nevi & Melanoma',
+    html: `
+      <div class="card">
+        <h2>Chẩn đoán phân biệt Nevi lành tính và Melanoma</h2>
+        <table>
+          <thead><tr><th>Thể bệnh</th><th>Đặc điểm Dermoscopy điển hình</th><th>Lưu ý lâm sàng</th></tr></thead>
+          <tbody>
+            <tr><td><b>Common Nevi</b></td><td>Mạng lưới đều, cầu sắc tố đồng nhất ở trẻ em, hoặc đồng nhất trung tâm tăng/giảm sắc tố.</td><td>Đối xứng 2 trục, 1–2 màu hài hòa.</td></tr>
+            <tr><td><b>Spitz / Reed Nevus</b></td><td>Mẫu hình tia sao (starburst) đối xứng toàn chu vi, cầu sắc tố ngoại vi đều.</td><td>Ở người lớn > 30 tuổi có hình ảnh Spitzoid: vẫn cần cắt bỏ loại trừ Melanoma!</td></tr>
+            <tr><td><b>Blue Nevus</b></td><td>Vùng không cấu trúc màu xanh thép đồng nhất, không có cấu trúc khác.</td><td>Loại trừ Melanoma di căn/nodular nếu mới xuất hiện hoặc thay đổi.</td></tr>
+            <tr><td><b>Melanoma kinh điển</b></td><td>Mạng lưới không điển hình, vệt không đều một phía, chấm/cầu phân bố ngoại vi không đều, blue-white veil, vùng thoái triển (hạt tiêu + trắng sẹo).</td><td>Bất đối xứng + nhiều màu (≥3 màu).</td></tr>
+            <tr><td><b>Amelanotic / Nodular Melanoma</b></td><td>Thiếu sắc tố; mạch máu đa hình thái (chấm + tuyến không đều + xoắn nút), vùng hồng sữa (milky-red areas), đường trắng sáng.</td><td><b>7 quy tắc vàng:</b> Không bao giờ theo dõi tổn thương dạng nốt nghi ngờ; soi mạch máu kỹ!</td></tr>
+          </tbody>
+        </table>
+      </div>`
+  },
+  {
+    id: 'nonmelanocytic',
+    title: '3. U da không hắc tố',
+    html: `
+      <div class="card">
+        <h2>U da lành tính và ác tính không hắc tố</h2>
+        <div class="grid-2">
+          <div class="info-box">
+            <strong>Tổn thương lành tính thường gặp:</strong><br>
+            • <b>Dày sừng tiết bã (SK):</b> Nút sừng giả nang (milia-like cysts), lỗ giả nang (comedo-like), kẽ nứt & gờ (brain-like), mạch máu kẹp tóc có quầng trắng.<br>
+            • <b>Dermatofibroma:</b> Vùng trắng dạng sẹo ở trung tâm + mạng lưới sắc tố mịn đều ở ngoại vi.<br>
+            • <b>U mạch máu (Hemangioma):</b> Các hồ đỏ/tím (red-blue lacunae) ngăn cách bởi vách trắng, không có mạch máu phân nhánh bên trong.
+          </div>
+          <div class="info-box warn">
+            <strong>Ung thư da không hắc tố:</strong><br>
+            • <b>BCC:</b> Mạch máu phân nhánh sắc nét (arborizing), tổ hình trứng lớn xanh xám, cấu trúc lá phong (maple leaf), hình bánh xe (spoke-wheel), loét nông.<br>
+            • <b>Dày sừng ánh sáng (AK):</b> Mẫu hình dâu tây (nền hồng ban + lỗ nang lông trắng/vàng giãn).<br>
+            • <b>Bowen (SCC tại chỗ):</b> Mạch máu cầu thận (glomerular) xếp cụm + vảy vàng trắng.<br>
+            • <b>SCC xâm lấn:</b> Vòng trắng quanh nang (white circles), khối keratin trung tâm, mạch máu kẹp tóc không đều / tuyến không đều.
+          </div>
+        </div>
+      </div>`
+  },
+  {
+    id: 'general',
+    title: '4. Da liễu tổng quát',
+    html: `
+      <div class="card">
+        <h2>Inflammoscopy & Entomodermoscopy (5 thông số đánh giá)</h2>
+        <p>Khi soi bệnh da viêm/nhiễm trùng, đánh giá lần lượt: <b>(1) Hình thái mạch máu, (2) Phân bố mạch máu, (3) Màu sắc nền, (4) Vảy (màu & phân bố), (5) Dấu hiệu đặc hiệu nang lông/khác.</b></p>
+        <table>
+          <thead><tr><th>Bệnh lý</th><th>Mạch máu & Nền</th><th>Vảy & Dấu hiệu đặc hiệu</th></tr></thead>
+          <tbody>
+            <tr><td><b>Vảy nến (Psoriasis)</b></td><td>Chấm đỏ (dotted vessels) phân bố <b>đồng đều</b> trên nền đỏ nhạt.</td><td>Vảy trắng bạc lan tỏa.</td></tr>
+            <tr><td><b>Viêm da cơ địa / Chàm</b></td><td>Chấm đỏ phân bố <b>thành cụm (patchy)</b> không đều.</td><td>Vảy vàng / mài tiết dịch vàng (yellow crusts).</td></tr>
+            <tr><td><b>Lichen phẳng (LP)</b></td><td>Chấm/mạch tuyến ở ngoại vi.</td><td><b>Vân Wickham</b> (đường/mạng lưới trắng ngà như hoa dương xỉ) – dấu hiệu đặc hiệu.</td></tr>
+            <tr><td><b>Vảy phấn hồng</b></td><td>Chấm đỏ phân bố rải rác trên nền vàng hồng.</td><td>Vảy trắng mịn ở bờ trong (<b>collarette scale</b>).</td></tr>
+            <tr><td><b>Bệnh da u hạt (Sarcoidosis, Lao)</b></td><td>Mạch máu tuyến phân nhánh trên <b>vùng không cấu trúc màu vàng cam</b>.</td><td>Vùng vàng cam tương ứng u hạt trung bì (đặc biệt rõ khi ấn kính nhẹ).</td></tr>
+            <tr><td><b>Trứng cá đỏ (Rosacea)</b></td><td><b>Mạch máu đa giác (polygonal vessels)</b> nối thành mạng.</td><td>Nền hồng ban, nút nang lông (nếu kèm Demodex: đuôi Demodex trắng).</td></tr>
+            <tr><td><b>Cái ghẻ (Scabies)</b></td><td>Đường hầm trắng ngoằn ngoèo.</td><td><b>Dấu hiệu máy bay / tam giác nâu</b> ở đầu đường hầm (phần đầu – ngực cái ghẻ).</td></tr>
+            <tr><td><b>U mềm lây (Molluscum)</b></td><td>Mạch máu vòng hoa (crown vessels) ở rìa không cắt qua tâm.</td><td>Khối tròn/đa thùy màu trắng vàng ở trung tâm.</td></tr>
+          </tbody>
+        </table>
+      </div>`
+  },
+  {
+    id: 'trichoscopy',
+    title: '5. Trichoscopy (Rụng tóc)',
+    html: `
+      <div class="card">
+        <h2>Tiếp cận Trichoscopy: Từ triệu chứng đến chẩn đoán</h2>
+        <div class="info-box">
+          <b>Bước 1 – Còn hay mất lỗ nang lông?</b><br>
+          • <b>Còn lỗ nang lông → Rụng tóc không sẹo</b> (AGA, AA, TE, TTM, Nấm da đầu).<br>
+          • <b>Mất lỗ nang lông + vùng trắng/hồng không cấu trúc → Rụng tóc có sẹo nguyên phát</b> (LPP, FFA, DLE, FD, Viêm mô tế bào bóc tách).
+        </div>
+        <div class="grid-2">
+          <div class="info-box teal">
+            <strong>Rụng tóc không sẹo thường gặp:</strong><br>
+            • <b>AGA:</b> Không đồng nhất đường kính (>20%), tóc tơ >10%, đơn vị nang 1–2 sợi, peripilar sign, chấm vàng. <i>Bắt buộc so sánh trán vs chẩm.</i><br>
+            • <b>Telogen effluvium (TE):</b> Đường kính đồng đều, nhiều tóc mọc lại ngắn thẳng đứng đầu nhọn, không khác biệt trán–chẩm.<br>
+            • <b>Alopecia areata (AA):</b> Tóc chấm than, tóc thuôn (sớm), chấm vàng tụ cụm, chấm đen, tóc gãy cùng mức, tóc đuôi lợn (hồi phục).<br>
+            • <b>Trichotillomania (TTM):</b> Tóc gãy nhiều độ dài khác nhau, tóc ngọn lửa, tóc hoa tulip, tóc móc câu, dấu hiệu chữ V, bụi tóc.<br>
+            • <b>Tinea capitis:</b> Tóc dấu phẩy, tóc vặn nút chai (gợi ý <i>Trichophyton</i>), tóc mã Morse & zíc-zắc (gợi ý <i>Microsporum</i>). Độ nhạy 94%.
+          </div>
+          <div class="info-box warn">
+            <strong>Rụng tóc có sẹo nguyên phát:</strong><br>
+            • <b>Lichen planopilaris (LPP):</b> Vảy ống trắng bạc quanh gốc tóc (peripilar casts), chấm xanh xám hình bia, mạch máu đồng tâm quanh nang.<br>
+            • <b>Frontal fibrosing alopecia (FFA):</b> Tụt chân tóc trán–thái dương, "tóc cô đơn" (lonely hairs), mất tóc tơ rìa trán.<br>
+            • <b>Lupus đĩa (DLE):</b> Nút sừng lớn (chấm vàng to), mạch phân nhánh dày, <b>chấm đỏ nang lông</b> (tiên lượng mọc lại tốt), "nhện đỏ trong chấm vàng" (tiên lượng xấu).<br>
+            • <b>Folliculitis decalvans (FD):</b> Túm tóc 5–20 sợi/lỗ (>80% ca), vảy vàng, mụn mủ, tăng sản hình sao.<br>
+            • <b>Dissecting cellulitis:</b> Chấm vàng 3D (bong bóng xà phòng), nền đỏ (giai đoạn sớm còn hồi phục).
+          </div>
+        </div>
+      </div>`
+  },
+  {
+    id: 'onychoscopy',
+    title: '6. Onychoscopy (Móng)',
+    html: `
+      <div class="card">
+        <h2>Onychoscopy: Bệnh lý móng & Sọc sắc tố móng</h2>
+        <div class="grid-2">
+          <div class="info-box">
+            <strong>Bệnh lý móng viêm & nhiễm trùng:</strong><br>
+            • <b>Nấm móng (Onychomycosis):</b> Bờ ly móng hình răng cưa nhọn hướng về gốc móng (<i>jagged proximal edge with spikes</i>), vân dọc trắng vàng như cực quang (<i>aurora borealis</i>).<br>
+            • <b>Vảy nến móng:</b> Rỗ móng (pitting), ly móng có <b>viền hồng ban</b> bao quanh bờ ly, mảng màu cá hồi / giọt dầu (salmon patch), xuất huyết dăm.<br>
+            • <b>Xuất huyết dưới móng:</b> Khối màu đỏ–tím–đen có bờ tròn/giọt máu vệ tinh, di chuyển ra xa theo thời gian (soi rìa tự do không thấy sắc tố ở biểu bì ngón).
+          </div>
+          <div class="info-box warn">
+            <strong>Sọc sắc tố móng (Melanonychia):</strong><br>
+            • <b>Hoạt hóa sắc tố (chủng tộc, chấn thương, thuốc):</b> Nền xám đồng nhất với các đường dọc mảnh, đều màu.<br>
+            • <b>Nevus bản móng:</b> Nền nâu với các đường dọc song song, đều màu, đều khoảng cách và độ dày.<br>
+            • <b>Melanoma dưới móng (nghi ngờ sinh thiết):</b> Sọc rộng >3 mm (hoặc hình tam giác đáy rộng ở gốc), các đường <b>không song song, không đều màu sắc và độ dày</b>, loạn dưỡng bản móng, và <b>dấu hiệu Hutchinson / micro-Hutchinson</b> (sắc tố lan ra nếp móng gần/bên).
+          </div>
+        </div>
+      </div>`
+  }
+];
+
+// ==================== DATA: BẢNG TRA CỨU NHANH ====================
+const LOOKUP_DATA = [
+  { sign: 'Mạng lưới sắc tố điển hình', cat: 'U sắc tố', dx: 'Nốt ruồi tiếp giáp / Nốt ruồi thông thường', desc: 'Đường nâu mảnh đều, lỗ lưới đồng kích thước, nhạt dần ra ngoại vi.' },
+  { sign: 'Blue-white veil (Màn sương xanh trắng)', cat: 'U sắc tố', dx: 'Melanoma xâm lấn', desc: 'Vùng xanh trắng mờ không đều phủ lên vùng có cấu trúc sắc tố, gặp trong melanoma dày.' },
+  { sign: 'Mẫu hình tia sao (Starburst)', cat: 'U sắc tố', dx: 'Reed / Spitz nevus', desc: 'Các vệt hoặc cầu sắc tố tỏa đều 360° ra chu vi; thận trọng nếu gặp ở người >30 tuổi.' },
+  { sign: 'Gờ song song (Parallel ridge pattern)', cat: 'U sắc tố', dx: 'Melanoma lòng bàn tay/chân', desc: 'Sắc tố tập trung dọc theo gờ da (nơi có lỗ tuyến mồ hôi) – độ đặc hiệu rất cao cho melanoma đầu chi.' },
+  { sign: 'Mạch máu phân nhánh (Arborizing)', cat: 'U không hắc tố', dx: 'Ung thư biểu mô tế bào đáy (BCC)', desc: 'Mạch máu đỏ tươi đường kính lớn chia nhánh nhỏ dần sắc nét, nằm nông trên bề mặt u.' },
+  { sign: 'Nút sừng & Lỗ giả nang', cat: 'U không hắc tố', dx: 'Dày sừng tiết bã (SK)', desc: 'Milia-like cysts (trắng vàng sáng) và comedo-like openings (nâu đen), rõ nhất ở chế độ không phân cực.' },
+  { sign: 'Vòng trắng quanh nang (White circles)', cat: 'U không hắc tố', dx: 'Ung thư biểu mô tế bào vảy (SCC)', desc: 'Vòng trắng dày quanh lỗ nang lông chứa nút keratin, dấu hiệu gợi ý cao SCC xâm lấn.' },
+  { sign: 'Chấm đỏ đều + Vảy trắng', cat: 'Da liễu tổng quát', dx: 'Vảy nến (Psoriasis)', desc: 'Chấm đỏ kích thước đồng đều phủ khắp sang thương, phản ánh mao mạch nhú bì giãn đều.' },
+  { sign: 'Vân Wickham (Wickham striae)', cat: 'Da liễu tổng quát', dx: 'Lichen phẳng (Lichen planus)', desc: 'Đường/mạng lưới trắng ngà như lá dương xỉ trên nền sẩn tím, tương ứng tăng lớp hạt.' },
+  { sign: 'Vùng không cấu trúc màu vàng cam', cat: 'Da liễu tổng quát', dx: 'Bệnh da u hạt (Sarcoidosis, Lao da)', desc: 'Đốm hoặc mảng vàng cam mịn, phản ánh thâm nhiễm u hạt đặc trong trung bì.' },
+  { sign: 'Dấu hiệu máy bay / Tam giác nâu', cat: 'Da liễu tổng quát', dx: 'Bệnh ghẻ (Scabies)', desc: 'Hình tam giác nâu sẫm ở cuối đường hầm trắng, chính là phần đầu và đôi chân trước của cái ghẻ.' },
+  { sign: 'Không đồng nhất đường kính >20%', cat: 'Trichoscopy', dx: 'Rụng tóc nội tiết tố (AGA)', desc: 'Sợi tóc dày, trung bình và mảnh (<0,03 mm) xen kẽ; rõ ở vùng trán hơn vùng chẩm.' },
+  { sign: 'Tóc chấm than (Exclamation mark)', cat: 'Trichoscopy', dx: 'Rụng tóc từng mảng (AA)', desc: 'Sợi tóc ngắn đầu xa dày sẫm màu, gốc thuôn mảnh nhạt màu; chỉ điểm bệnh đang hoạt động.' },
+  { sign: 'Tóc ngọn lửa & Dấu hiệu chữ V', cat: 'Trichoscopy', dx: 'Tật nhổ tóc (Trichotillomania)', desc: 'Tóc bị xoắn kéo cơ học tạo đầu gãy lượn sóng bán trong suốt hoặc ≥2 sợi gãy cùng mức trong 1 nang.' },
+  { sign: 'Tóc dấu phẩy, Vặn nút chai, Mã Morse', cat: 'Trichoscopy', dx: 'Nấm da đầu (Tinea capitis)', desc: 'Thân tóc bị sợi nấm xâm nhập làm gãy cong hoặc rỗng từng đoạn trắng ngang đều đặn.' },
+  { sign: 'Vảy ống quanh nang (Peripilar casts)', cat: 'Trichoscopy', dx: 'Lichen planopilaris (LPP)', desc: 'Ống vảy trắng bạc ôm quanh gốc sợi tóc ở rìa mảng sẹo mất lỗ nang lông.' },
+  { sign: 'Chấm đỏ nang lông (Follicular red dots)', cat: 'Trichoscopy', dx: 'Lupus ban đỏ dạng đĩa (DLE)', desc: 'Chấm đỏ tại lỗ nang lông trong mảng DLE hoạt động; tiên lượng tốt cho khả năng mọc lại tóc.' },
+  { sign: 'Túm tóc (Tufted hairs 5–20 sợi)', cat: 'Trichoscopy', dx: 'Viêm nang lông trụi tóc (FD)', desc: 'Nhiều sợi tóc chui ra từ 1 lỗ nang lông giãn rộng kèm vảy vàng và tăng sản hình sao.' },
+  { sign: 'Bờ ly móng răng cưa & Aurora borealis', cat: 'Onychoscopy', dx: 'Nấm móng (Onychomycosis)', desc: 'Bờ gần của vùng ly móng có gai nhọn hướng vào gốc móng kèm dải màu trắng vàng.' },
+  { sign: 'Dấu hiệu Hutchinson / Micro-Hutchinson', cat: 'Onychoscopy', dx: 'Melanoma dưới móng', desc: 'Sắc tố lan từ bản móng ra nếp móng gần hoặc nếp móng bên (micro chỉ thấy qua dermoscopy).' }
+];
+
+// ==================== DATA: LỘ TRÌNH 30 NGÀY ====================
+const SCHEDULE_30 = [
+  { d: 1, w: 1, min: 45, title: 'Thiết bị, ánh sáng phân cực vs không phân cực, soi khô/ướt', ref: 'MCU 2020 Ch.1 (tr.14, 26–28); GenDerm Intro (tr.12–13)' },
+  { d: 2, w: 1, min: 60, title: 'Màu sắc melanin theo độ sâu & Các cấu trúc cơ bản', ref: 'Handbook Ch.1 (tr.10–15); MCU 2020 Ch.1.2 (tr.14–25)' },
+  { d: 3, w: 1, min: 45, title: 'Thuật toán 2 bước (Two-Step) & Danh mục 3 điểm (3-Point Checklist)', ref: 'Handbook Ch.2 (tr.16–18); Essentials Ch.1 (tr.6–37)' },
+  { d: 4, w: 1, min: 45, title: 'Nốt ruồi thông thường (Common Nevi) & Biến thể đặc biệt', ref: 'MCU 2020 Ch.2.1 & 2.4 (tr.32–41, 46–48)' },
+  { d: 5, w: 1, min: 45, title: 'Spitz / Reed Nevi & Blue Nevi', ref: 'MCU 2020 Ch.2.2–2.3 (tr.42–45) & Ch.9.2 (tr.189–194)' },
+  { d: 6, w: 1, min: 45, title: 'Thực hành tự lượng giá Tuần 1 (15–20 ca cơ bản)', ref: 'Self-Assess Ch.1 (tr.16–41)' },
+  { d: 7, w: 1, min: 30, title: 'Ôn tập Tuần 1: Lập bảng cấu trúc & kiểm tra Flashcard Tuần 1', ref: 'Ôn lại MCU 2020 Ch.1–2' },
+
+  { d: 8, w: 2, min: 60, title: 'Melanoma kinh điển: mạng lưới không đều, vệt, blue-white veil', ref: 'MCU 2020 Ch.3.1 (tr.53–75)' },
+  { d: 9, w: 2, min: 45, title: 'Melanoma thể nốt, Amelanotic & 7 quy tắc không bỏ sót Melanoma', ref: 'MCU 2020 Ch.3.2–3.3 (tr.76–82) & Ch.9.4 (tr.199–202)' },
+  { d: 10, w: 2, min: 45, title: 'U lành tính không hắc tố: Dày sừng tiết bã, Dermatofibroma, U mạch', ref: 'MCU 2020 Ch.4 (tr.88–99); Handbook Ch.3 (tr.19–29)' },
+  { d: 11, w: 2, min: 45, title: 'Ung thư biểu mô tế bào đáy (BCC): tiêu chuẩn kinh điển & biến thể', ref: 'MCU 2020 Ch.5.1 (tr.102–108)' },
+  { d: 12, w: 2, min: 45, title: 'Dày sừng ánh sáng (AK), Bệnh Bowen & SCC xâm lấn', ref: 'MCU 2020 Ch.5.2–5.3 (tr.109–119)' },
+  { d: 13, w: 2, min: 45, title: 'Vị trí đặc biệt: Dát sắc tố vùng mặt & Lòng bàn tay/bàn chân', ref: 'MCU 2020 Ch.9.1 (tr.182–188); Handbook Ch.6 (tr.67–75)' },
+  { d: 14, w: 2, min: 60, title: 'Thực hành so sánh song song tổn thương lành/ác (15–20 ca)', ref: 'Essentials Ch.3 (tr.143–180); Self-Assess Ch.3 (tr.110–160)' },
+
+  { d: 15, w: 3, min: 60, title: '5 thông số Inflammoscopy & Vảy nến, Chàm, Lichen phẳng', ref: 'GenDerm Intro (tr.13–19) & Ch.1 (tr.23–45); MCU 2020 Ch.6.1–6.3' },
+  { d: 16, w: 3, min: 45, title: 'Vảy phấn hồng, Lupus đĩa ngoài da đầu & Bệnh da u hạt', ref: 'MCU 2020 Ch.6.4–6.7 (tr.128–132); GenDerm Ch.3–4 (tr.77–106)' },
+  { d: 17, w: 3, min: 45, title: 'Bệnh da vùng mặt (Trứng cá đỏ, Demodex, Viêm da tiết bã) & Sẩn cục', ref: 'MCU 2020 Ch.6.8, 6.15 (tr.132–137); GenDerm Ch.5 (tr.107–117)' },
+  { d: 18, w: 3, min: 45, title: 'Rối loạn sắc tố trên da châu Á: Nám má, Bạch biến, Lang ben', ref: 'GenDerm Ch.7–8 (tr.127–150) & Ch.17 (tr.278–290)' },
+  { d: 19, w: 3, min: 45, title: 'Entomodermoscopy: Ghẻ, Rận, U mềm lây, Mụn cóc', ref: 'MCU 2020 Ch.7 (tr.144–154); GenDerm Ch.12–14 (tr.209–248)' },
+  { d: 20, w: 3, min: 45, title: 'Phụ lục chẩn đoán phân biệt nhanh theo tổn thương cơ bản', ref: 'GenDerm Appendix I–IX (tr.325–350)' },
+  { d: 21, w: 3, min: 45, title: 'Ôn tập Tuần 3 & Theo dõi đáp ứng điều trị qua dermoscopy', ref: 'GenDerm Ch.18 & 20 (tr.291–304, 320–324)' },
+
+  { d: 22, w: 4, min: 45, title: 'Trichoscopy cơ bản & Rụng tóc nội tiết tố (AGA): so sánh trán–chẩm', ref: 'MCU 2020 Ch.8.1.1 (tr.156–160); GenDerm Ch.15.1.1–15.1.3 (tr.250–251)' },
+  { d: 23, w: 4, min: 45, title: 'Rụng tóc từng mảng (AA), Tật nhổ tóc (TTM) & Rụng tóc telogen', ref: 'MCU 2020 Ch.8.1.2–8.1.3 (tr.160–166); GenDerm Ch.15.1.4–15.1.11' },
+  { d: 24, w: 4, min: 45, title: 'Nấm da đầu (Tinea capitis), Rụng tóc trẻ em & Dị dạng thân tóc', ref: 'MCU 2020 Ch.8.1.4, 8.3–8.4 (tr.166–177); GenDerm Ch.15.1.12–15.3' },
+  { d: 25, w: 4, min: 45, title: 'Rụng tóc có sẹo nguyên phát: LPP, FFA, DLE, FD, Dissecting cellulitis', ref: 'MCU 2020 Ch.8.2 (tr.167–172); GenDerm Ch.15.2 (tr.254–257)' },
+  { d: 26, w: 4, min: 45, title: 'Onychoscopy bệnh lý móng viêm & nhiễm: Vảy nến, Nấm móng, Xuất huyết', ref: 'GenDerm Ch.16 (tr.262–276) & Appendix XIII–XIV (tr.358–362)' },
+  { d: 27, w: 4, min: 45, title: 'Onychoscopy sọc sắc tố móng (Melanonychia) & U quanh móng', ref: 'Self-Assess Ch.4 Palms, Soles, Nails (tr.340–403)' },
+  { d: 28, w: 4, min: 45, title: 'Thực hành tự lượng giá vùng Đầu–Mặt–Cổ & Móng (15–20 ca)', ref: 'Self-Assess Ch.2 (tr.42–109) & Ch.4' },
+  { d: 29, w: 4, min: 45, title: 'Lưu đồ soi da 60 giây tại phòng khám & Đặc thù da người châu Á', ref: 'GenDerm Ch.17–19 (tr.278–319) & Appendix X–XII (tr.351–357)' },
+  { d: 30, w: 4, min: 60, title: 'Tổng kiểm tra cuối khóa (làm 20 câu Quiz + 25 ca trộn lẫn)', ref: 'Self-Assess Ch.2–5 + Tab 5 trong ứng dụng này' }
+];
+
+// ==================== DATA: 24 FLASHCARDS ====================
+const FLASHCARDS = [
+  { id: 1, cat: 'U sắc tố', q: '3 tiêu chuẩn của "3-Point Checklist" trong tầm soát Melanoma là gì?', a: '1) Bất đối xứng màu sắc và cấu trúc trên 2 trục;\n2) Mạng lưới sắc tố không điển hình;\n3) Cấu trúc xanh – trắng (blue-white structures). Có ≥ 2/3 tiêu chuẩn → cắt bỏ/sinh thiết.' },
+  { id: 2, cat: 'U sắc tố', q: 'Tại sao melanin có lúc màu đen, nâu, lúc màu xanh xám trên dermoscopy?', a: 'Phụ thuộc độ sâu giải phẫu: Đen = lớp sừng/thượng bì nông; Nâu = lớp đáy/nhú bì nông; Xám-xanh = trung bì nhú/trung bì lưới (hiệu ứng Tyndall).' },
+  { id: 3, cat: 'U sắc tố', q: 'Phân biệt sọc sắc tố ở lòng bàn tay/chân: Rãnh song song vs Gờ song song?', a: 'Rãnh song song (parallel furrow) = lành tính (nevus đầu chi).\nGờ song song (parallel ridge) = rất đặc hiệu cho Melanoma đầu chi (sắc tố nằm trên gờ có lỗ tuyến mồ hôi).' },
+  { id: 4, cat: 'U sắc tố', q: 'Khi thấy mẫu hình tia sao (Starburst) ở bệnh nhân 45 tuổi, xử trí thế nào?', a: 'Cắt bỏ toàn bộ tổn thương để làm giải phẫu bệnh! Dù starburst điển hình cho Reed/Spitz nevus ở trẻ em, ở người lớn >30 tuổi phải loại trừ Melanoma dạng Spitz.' },
+  { id: 5, cat: 'U sắc tố', q: 'Đặc điểm mạch máu của Amelanotic Melanoma?', a: 'Mạch máu đa hình thái (polymorphous vessels): kết hợp chấm đỏ + mạch tuyến không đều + mạch xoắn nút, thường kèm nền hồng sữa (milky-red areas).' },
+  { id: 6, cat: 'U không hắc tố', q: '4 dấu hiệu kinh điển nhất của Ung thư biểu mô tế bào đáy (BCC)?', a: '1) Mạch máu phân nhánh sắc nét (arborizing);\n2) Tổ hình trứng lớn màu xanh xám;\n3) Cấu trúc hình lá phong (maple leaf) hoặc bánh xe;\n4) Loét nông. (Không có mạng lưới sắc tố).' },
+  { id: 7, cat: 'U không hắc tố', q: 'Nút sừng giả nang (milia-like) và lỗ giả nang (comedo-like) gặp trong bệnh gì? Soi chế độ nào rõ nhất?', a: 'Gặp trong Dày sừng tiết bã (Seborrheic keratosis). Soi chế độ KHÔNG phân cực (có dung dịch tiếp xúc) nhìn rõ nhất vì ánh sáng phân cực làm mờ cấu trúc nông.' },
+  { id: 8, cat: 'U không hắc tố', q: 'Hình ảnh "Vòng trắng quanh nang" (white circles) + khối keratin trung tâm gợi ý bệnh gì?', a: 'Ung thư biểu mô tế bào vảy (SCC) xâm lấn (hoặc Keratoacanthoma).' },
+  { id: 9, cat: 'U không hắc tố', q: 'Mẫu hình điển hình của Dermatofibroma trên dermoscopy?', a: 'Vùng trắng dạng sẹo ở trung tâm bao quanh bởi mạng lưới sắc tố nâu mịn đều ở ngoại vi.' },
+  { id: 10, cat: 'U không hắc tố', q: 'Đặc điểm phân biệt Bệnh Bowen (SCC tại chỗ) với Vảy nến trên dermoscopy?', a: 'Bệnh Bowen: mạch máu dạng cầu thận (glomerular) xếp thành từng cụm/nhóm + vảy vàng trắng, tổn thương đơn độc.\nVảy nến: chấm đỏ đồng đều khắp sang thương + vảy trắng bạc.' },
+  { id: 11, cat: 'Da liễu tổng quát', q: '5 thông số cần đánh giá khi thực hiện Inflammoscopy là gì?', a: '1) Hình thái mạch máu;\n2) Phân bố mạch máu;\n3) Màu sắc nền;\n4) Vảy (màu sắc & phân bố);\n5) Dấu hiệu đặc hiệu nang lông hoặc cấu trúc khác.' },
+  { id: 12, cat: 'Da liễu tổng quát', q: 'Dấu hiệu đặc hiệu nhất của Lichen phẳng (Lichen planus) trên dermoscopy?', a: 'Vân Wickham (Wickham striae): các đường hoặc mạng lưới màu trắng ngà như lá dương xỉ, tương ứng mô bệnh học là tăng sản lớp hạt.' },
+  { id: 13, cat: 'Da liễu tổng quát', q: 'Vùng không cấu trúc màu vàng cam (yellow-orange) trên dermoscopy gợi ý nhóm bệnh gì?', a: 'Bệnh da u hạt (Granulomatous disorders) như Sarcoidosis, Lao da (Lupus vulgaris), U hạt vòng, Leishmaniasis.' },
+  { id: 14, cat: 'Da liễu tổng quát', q: 'Dấu hiệu dermoscopy giúp chẩn đoán xác định Bệnh ghẻ (Scabies) tại giường bệnh?', a: 'Dấu hiệu máy bay phản lực / hình tam giác nâu sẫm (delta-wing jet) nằm ở đầu cuối của đường hầm màu trắng.' },
+  { id: 15, cat: 'Da liễu tổng quát', q: 'Phân biệt Trứng cá đỏ (Rosacea) vs Viêm da tiết bã vùng mặt?', a: 'Rosacea: mạch máu đa giác (polygonal vessels) nối thành mạng + đuôi Demodex trắng.\nViêm da tiết bã: chấm đỏ phân bố không đều + vảy vàng nhờn.' },
+  { id: 16, cat: 'Trichoscopy', q: 'Bước đầu tiên và quan trọng nhất khi soi trichoscopy một bệnh nhân rụng tóc?', a: 'Kiểm tra lỗ nang lông còn hay mất! Còn lỗ nang → Rụng tóc không sẹo; Mất lỗ nang + vùng trắng xơ hóa → Rụng tóc có sẹo.' },
+  { id: 17, cat: 'Trichoscopy', q: 'Tiêu chuẩn nhận diện Rụng tóc nội tiết tố (AGA) trên trichoscopy?', a: 'Không đồng nhất đường kính thân tóc >20%, tóc tơ >10%, đơn vị nang 1–2 sợi chiếm ưu thế, peripilar sign, chấm vàng. Bắt buộc so sánh vùng trán với vùng chẩm.' },
+  { id: 18, cat: 'Trichoscopy', q: 'Các dấu hiệu chỉ điểm bệnh đang hoạt động trong Rụng tóc từng mảng (AA)?', a: 'Tóc chấm than (exclamation mark), tóc thuôn (tapered – dấu hiệu sớm), chấm đen (black dots), tóc gãy cùng mức, eo thắt Pohl-Pinkus.' },
+  { id: 19, cat: 'Trichoscopy', q: 'Phân biệt Trichotillomania (tật nhổ tóc) với Alopecia areata trên trichoscopy?', a: 'TTM: tóc gãy nhiều độ dài khác nhau, tóc ngọn lửa (flame hairs), tóc hoa tulip, tóc móc câu, dấu hiệu chữ V, bụi tóc. Không có tóc chấm than điển hình.' },
+  { id: 20, cat: 'Trichoscopy', q: 'Dấu hiệu trichoscopy phân biệt Tinea capitis do Microsporum vs Trichophyton?', a: 'Tóc mã Morse & tóc zíc-zắc gặp đặc trưng ở Microsporum; tóc vặn nút chai (corkscrew) gặp ưu thế ở Trichophyton (55% vs 10%).' },
+  { id: 21, cat: 'Trichoscopy', q: 'Dấu hiệu kinh điển của Lichen planopilaris (LPP) và giá trị trong sinh thiết?', a: 'Vảy ống trắng bạc ôm gốc tóc (peripilar casts) + chấm xanh xám hình bia + mất lỗ nang. Sinh thiết đúng tại vị trí có vảy ống sẽ cho tỷ lệ chẩn đoán chính xác cao nhất.' },
+  { id: 22, cat: 'Trichoscopy', q: 'Ý nghĩa tiên lượng của "Chấm đỏ nang lông" vs "Nhện đỏ trong chấm vàng" ở Lupus đĩa da đầu?', a: 'Chấm đỏ nang lông (giai đoạn hoạt động) = tiên lượng TỐT cho khả năng mọc lại tóc.\n"Nhện đỏ trong chấm vàng" (giai đoạn muộn) = xơ hóa nặng, tiên lượng XẤU.' },
+  { id: 23, cat: 'Onychoscopy', q: '2 dấu hiệu onychoscopy đặc trưng của Nấm móng (Onychomycosis)?', a: '1) Bờ ly móng có gai nhọn hình răng cưa (jagged proximal edge with spikes) hướng về gốc móng;\n2) Các dải dọc trắng vàng dạng cực quang (aurora borealis).' },
+  { id: 24, cat: 'Onychoscopy', q: 'Khi nào sọc sắc tố móng (Melanonychia) nghi ngờ Melanoma dưới móng?', a: 'Sọc rộng >3 mm (hoặc hình tam giác đáy rộng ở gốc), các đường không song song – không đều màu/độ dày, phá hủy bản móng, và có dấu hiệu Hutchinson / micro-Hutchinson.' }
+];
+
+// ==================== DATA: 20 CÂU HỎI TỰ KIỂM TRA ====================
+const QUIZ_DATA = [
+  {
+    cat: 'U sắc tố & Không hắc tố',
+    q: 'Câu 1: Khi thực hiện dermoscopy để quan sát rõ các nút sừng giả nang (milia-like cysts) và lỗ giả nang (comedo-like openings) trong dày sừng tiết bã, chế độ nào tối ưu nhất?',
+    opts: ['Ánh sáng phân cực không tiếp xúc', 'Ánh sáng không phân cực có dung dịch tiếp xúc', 'Chỉ dùng đèn Wood', 'Soi bằng kính lúp thường không tiếp xúc'],
+    ans: 1,
+    exp: 'Ánh sáng không phân cực (có dung dịch tiếp xúc) giúp quan sát các cấu trúc sừng nông như milia-like cysts và comedo-like openings rõ hơn nhiều so với ánh sáng phân cực (MCU 2020, Ch.1.3).'
+  },
+  {
+    cat: 'U sắc tố & Không hắc tố',
+    q: 'Câu 2: Theo danh mục 3 điểm (3-Point Checklist), tiêu chuẩn nào KHÔNG nằm trong 3 tiêu chuẩn tầm soát Melanoma?',
+    opts: ['Bất đối xứng về màu sắc và cấu trúc', 'Mạng lưới sắc tố không điển hình', 'Cấu trúc xanh – trắng (blue-white structures)', 'Mạch máu hình kẹp tóc có quầng trắng'],
+    ans: 3,
+    exp: '3-Point Checklist gồm: (1) Bất đối xứng màu & cấu trúc; (2) Mạng lưới không điển hình; (3) Cấu trúc xanh-trắng. Mạch kẹp tóc có quầng trắng gặp trong u sừng hóa (SK/SCC) (Essentials, Ch.1).'
+  },
+  {
+    cat: 'U sắc tố & Không hắc tố',
+    q: 'Câu 3: Bệnh nhân 62 tuổi có mảng hồng ban đóng vảy ở má tiến triển chậm. Soi dermoscopy thấy mạch máu phân nhánh sắc nét (arborizing vessels) và một vài tổ hình trứng lớn màu xanh xám, không có mạng lưới sắc tố. Chẩn đoán phù hợp nhất?',
+    opts: ['Melanoma thể lentigo maligna', 'Ung thư biểu mô tế bào đáy (BCC)', 'Dày sừng tiết bã bị kích thích', 'Bệnh Bowen'],
+    ans: 1,
+    exp: 'Mạch máu phân nhánh rõ (arborizing) kết hợp tổ hình trứng xanh xám (large blue-gray ovoid nests) là tiêu chuẩn kinh điển của BCC (MCU 2020, Ch.5.1).'
+  },
+  {
+    cat: 'U sắc tố & Không hắc tố',
+    q: 'Câu 4: Dát tăng sắc tố ở gan bàn chân xuất hiện mới ở người 55 tuổi. Soi dermoscopy thấy sắc tố nâu đen tập trung chủ yếu dọc theo các gờ da (parallel ridge pattern). Hướng xử trí đúng nhất?',
+    opts: ['Theo dõi định kỳ mỗi 6 tháng bằng dermoscopy', 'Chẩn đoán nốt ruồi đầu chi lành tính, không cần can thiệp', 'Sinh thiết / cắt bỏ toàn bộ để loại trừ Melanoma đầu chi', 'Điều trị bằng laser sắc tố'],
+    ans: 2,
+    exp: 'Mẫu hình gờ song song (parallel ridge pattern) có độ đặc hiệu rất cao cho Melanoma ở lòng bàn tay/chân; ngược lại rãnh song song (parallel furrow) mới là nevus lành tính (Handbook, Ch.6).'
+  },
+  {
+    cat: 'U sắc tố & Không hắc tố',
+    q: 'Câu 5: Tổn thương sẩn cứng màu nâu nhạt ở cẳng chân, dấu hiệu Fitzpatrick (lúm đồng tiền khi bóp) dương tính. Hình ảnh dermoscopy điển hình nhất là gì?',
+    opts: ['Hồ đỏ tím ngăn cách bởi vách trắng', 'Vùng trắng dạng sẹo ở trung tâm + mạng lưới sắc tố mịn ở ngoại vi', 'Mạch máu cầu thận xếp cụm + vảy vàng', 'Nút sừng giả nang + kẽ nứt hình não'],
+    ans: 1,
+    exp: 'Dermatofibroma điển hình có vùng trắng xơ hóa dạng sẹo ở trung tâm và mạng lưới sắc tố mảnh đều ở ngoại vi (MCU 2020, Ch.4.3).'
+  },
+  {
+    cat: 'Da liễu tổng quát',
+    q: 'Câu 6: Trên bệnh nhân có các mảng hồng ban tróc vảy thân mình, dấu hiệu dermoscopy nào giúp phân biệt Vảy nến với Viêm da cơ địa mạn tính?',
+    opts: ['Vảy nến có chấm đỏ phân bố đồng đều và vảy trắng; Chàm có chấm đỏ tụ cụm và vảy vàng', 'Vảy nến có mạch máu phân nhánh; Chàm có vân Wickham', 'Vảy nến có vùng màu cam; Chàm có mạch máu vòng hoa', 'Không có sự khác biệt trên dermoscopy'],
+    ans: 0,
+    exp: 'Vảy nến đặc trưng bởi chấm đỏ phân bố đồng đều trên nền đỏ nhạt + vảy trắng bạc; trong khi chàm có chấm đỏ phân bố thành cụm (patchy) + vảy/mài vàng (GenDerm, Ch.1).'
+  },
+  {
+    cat: 'Da liễu tổng quát',
+    q: 'Câu 7: Sẩn dẹt màu tím bóng ở cổ tay, ngứa nhiều. Soi dermoscopy thấy mạng lưới đường trắng ngà đan xen như hoa dương xỉ. Đây là dấu hiệu gì và của bệnh nào?',
+    opts: ['Collarette scale – Vảy phấn hồng', 'Vân Wickham – Lichen phẳng', 'Mạng lưới giả – Nám má', 'Tăng sừng nang lông – Dày sừng nang lông'],
+    ans: 1,
+    exp: 'Vân Wickham (Wickham striae) là dấu hiệu đặc hiệu của Lichen phẳng, tương ứng với vùng tăng sản lớp hạt trên mô bệnh học (MCU 2020, Ch.6.3).'
+  },
+  {
+    cat: 'Da liễu tổng quát',
+    q: 'Câu 8: Mảng thâm nhiễm màu nâu đỏ ở vùng mặt/thân mình, soi dermoscopy thấy các vùng không cấu trúc màu vàng cam (yellow-orange) kèm mạch máu tuyến phân nhánh. Nhóm bệnh lý cần nghĩ đến đầu tiên?',
+    opts: ['Bệnh da u hạt (Sarcoidosis, Lao da)', 'Mày đay sắc tố', 'Viêm da tiếp xúc dị ứng', 'Bạch biến giai đoạn tiến triển'],
+    ans: 0,
+    exp: 'Vùng không cấu trúc màu vàng cam là dấu hiệu chỉ điểm của thâm nhiễm u hạt trong trung bì (Sarcoidosis, Lupus vulgaris, U hạt vòng) (MCU 2020, Ch.6.7).'
+  },
+  {
+    cat: 'Da liễu tổng quát',
+    q: 'Câu 9: Trẻ 5 tuổi có vài sẩn tròn màu trắng ngọc trai lõm giữa ở thân mình. Soi dermoscopy thấy cấu trúc trung tâm màu trắng vàng đa thùy và mạch máu vòng hoa ở rìa không cắt qua tâm. Chẩn đoán?',
+    opts: ['Mụn cóc phẳng', 'U mềm lây (Molluscum contagiosum)', 'Thủy đậu', 'Sẩn ngứa do côn trùng đốt'],
+    ans: 1,
+    exp: 'Khối trắng vàng đa thùy trung tâm kèm mạch máu vòng hoa (crown vessels) ở ngoại vi là hình ảnh kinh điển của U mềm lây (GenDerm, Ch.14).'
+  },
+  {
+    cat: 'Da liễu tổng quát',
+    q: 'Câu 10: Soi dermoscopy vùng rìa mảng giảm sắc tố ở bệnh nhân nghi Bạch biến (Vitiligo) giai đoạn hoạt động sẽ thấy dấu hiệu nào?',
+    opts: ['Vùng trắng sữa mất hoàn toàn mạng lưới sắc tố, có thể thấy mạng lưới đảo ngược hoặc lông bạc (leukotrichia)', 'Vảy mịn dọc theo các nếp da (như Lang ben)', 'Chấm đỏ đồng đều + vảy trắng bạc', 'Đuôi Demodex trắng trong lỗ nang lông'],
+    ans: 0,
+    exp: 'Bạch biến mất hoàn toàn mạng lưới sắc tố (màu trắng phấn/trắng sữa), có thể kèm mạng lưới đảo ngược hoặc tóc/lông bạc; còn Lang ben có vảy mịn tập trung dọc theo nếp da (GenDerm, Ch.8 & Ch.17).'
+  },
+  {
+    cat: 'Trichoscopy',
+    q: 'Câu 11: Trong tiếp cận chẩn đoán rụng tóc bằng trichoscopy, bước phân tầng đầu tiên giúp phân biệt rụng tóc không sẹo và rụng tóc có sẹo nguyên phát là quan sát cấu trúc nào?',
+    opts: ['Số lượng chấm vàng', 'Tình trạng còn hay mất các lỗ nang lông (follicular openings)', 'Tỷ lệ tóc bạc', 'Độ dài của tóc mọc lại'],
+    ans: 1,
+    exp: 'Bảo tồn lỗ nang lông đặc trưng cho rụng tóc không sẹo; ngược lại mất lỗ nang lông kèm vùng trắng/hồng không cấu trúc là dấu hiệu cốt lõi của rụng tóc có sẹo (GenDerm, Ch.15).'
+  },
+  {
+    cat: 'Trichoscopy',
+    q: 'Câu 12: Phụ nữ 32 tuổi than phiền tóc mỏng dần vùng đỉnh đầu, đường chân tóc trán còn nguyên. Dấu hiệu trichoscopy nào có tần suất cao nhất và giá trị nhất để chẩn đoán Rụng tóc nội tiết tố nữ (FPHL)?',
+    opts: ['Tóc chấm than ở rìa vùng thưa', 'Không đồng nhất đường kính thân tóc (>20%) kèm tóc tơ >10% (rõ ở vùng trán hơn vùng chẩm)', 'Vảy ống trắng bạc quanh gốc tóc', 'Tóc dấu phẩy và tóc mã Morse'],
+    ans: 1,
+    exp: 'Theo tổng quan hệ thống (Kuczara và cs., 2024), không đồng nhất đường kính thân tóc gặp ở 94,07% ca AGA, tóc tơ 66,45%, và cần so sánh vùng trán với vùng chẩm (vốn ít bị ảnh hưởng).'
+  },
+  {
+    cat: 'Trichoscopy',
+    q: 'Câu 13: Bệnh nhân rụng tóc từng mảng (Alopecia areata) có nhiều "tóc chấm than" (exclamation mark hairs) và "chấm đen" (black dots) ở rìa mảng rụng. Điều này phản ánh điều gì?',
+    opts: ['Bệnh đã ổn định hoàn toàn và đang mọc lại tóc', 'Bệnh đang ở giai đoạn hoạt động / tiến triển', 'Chẩn đoán nhầm với tật nhổ tóc', 'Quá trình xơ hóa không hồi phục'],
+    ans: 1,
+    exp: 'Tóc chấm than, tóc thuôn và chấm đen ở rìa mảng rụng là các chỉ điểm của bệnh AA đang hoạt động; trong khi tóc đuôi lợn (pigtail hairs) báo hiệu giai đoạn mọc lại (MCU 2020, Ch.8.1.2).'
+  },
+  {
+    cat: 'Trichoscopy',
+    q: 'Câu 14: Trẻ 11 tuổi có mảng rụng tóc lởm chởm bờ không đều ở vùng đỉnh. Soi trichoscopy thấy tóc gãy ở nhiều độ dài khác nhau, có "tóc ngọn lửa" (flame hairs), "tóc hoa tulip" và "dấu hiệu chữ V". Chẩn đoán phù hợp nhất?',
+    opts: ['Rụng tóc từng mảng', 'Tật nhổ tóc (Trichotillomania)', 'Nấm da đầu do Microsporum', 'Rụng tóc telogen cấp'],
+    ans: 1,
+    exp: 'Tóc gãy không đều độ dài kèm flame hairs, tulip hairs, hook hairs và V-sign là bộ dấu hiệu đặc trưng cho chấn thương kéo cơ học trong Tật nhổ tóc (GenDerm, Ch.15.1.9).'
+  },
+  {
+    cat: 'Trichoscopy',
+    q: 'Câu 15: Trẻ 6 tuổi có mảng rụng tóc có vảy kèm ít mụn mủ nhỏ. Soi trichoscopy thấy nhiều "tóc vặn nút chai" (corkscrew hairs) và "tóc dấu phẩy". Nhận định nào ĐÚNG nhất?',
+    opts: ['Độ nhạy của trichoscopy trong nấm da đầu thấp hơn soi tươi KOH', 'Trichoscopy gợi ý mạnh Nấm da đầu (ưu thế Trichophyton khi nhiều tóc vặn nút chai), có thể khởi trị sớm trước khi có kết quả cấy', 'Chẩn đoán xác định Lupus ban đỏ dạng đĩa', 'Đây là dấu hiệu mọc lại bình thường'],
+    ans: 1,
+    exp: 'Tổng quan hệ thống của Waśkiel-Burnat (2020) cho thấy trichoscopy đạt độ nhạy 94% (so với 49,1% của soi tươi trực tiếp) và tóc vặn nút chai gợi ý nhiễm Trichophyton (55% vs 10%).'
+  },
+  {
+    cat: 'Trichoscopy',
+    q: 'Câu 16: Phụ nữ 56 tuổi tụt đường chân tóc trán–thái dương tiến triển, mất cả lông mày. Soi trichoscopy vùng rìa chân tóc thấy mất lỗ nang lông, vảy quanh nang nhẹ, mất tóc tơ và còn vài sợi "tóc cô đơn" (lonely hairs) giữa trán. Chẩn đoán?',
+    opts: ['Rụng tóc nội tiết tố nữ (Ludwig)', 'Rụng tóc do kéo căng (Traction alopecia)', 'Rụng tóc xơ hóa vùng trán (Frontal fibrosing alopecia – FFA)', 'Rụng tóc từng mảng thể rắn bò'],
+    ans: 2,
+    exp: 'Tụt chân tóc trán–thái dương kèm mất lỗ nang lông, mất tóc tơ và dấu hiệu "lonely hairs" là đặc trưng kinh điển của FFA – một biến thể của Lichen planopilaris (GenDerm, Ch.15.2.2).'
+  },
+  {
+    cat: 'Trichoscopy',
+    q: 'Câu 17: Trên mảng rụng tóc có sẹo do Lupus ban đỏ dạng đĩa (DLE), dấu hiệu trichoscopy nào là yếu tố TIÊN LƯỢNG TỐT cho khả năng mọc lại tóc nếu điều trị kịp thời?',
+    opts: ['Hình ảnh "nhện đỏ trong chấm vàng"', 'Vùng trắng ngà không cấu trúc lan tỏa', 'Chấm đỏ nang lông (Follicular red dots)', 'Túm tóc 15 sợi một lỗ nang'],
+    ans: 2,
+    exp: 'Tosti và cs. (2009) chứng minh chấm đỏ nang lông trong DLE hoạt động tiên lượng khả năng mọc lại tóc tốt; ngược lại "nhện đỏ trong chấm vàng" là dấu hiệu xơ hóa muộn tiên lượng xấu.'
+  },
+  {
+    cat: 'Trichoscopy',
+    q: 'Câu 18: Khi theo dõi đáp ứng điều trị ở bệnh nhân Rụng tóc nội tiết tố (AGA), trichoscopy có thể phát hiện cải thiện (tăng đơn vị nang ≥3 sợi, giảm chấm vàng) sớm nhất sau bao lâu?',
+    opts: ['Sau 2 tuần', 'Sau 6 tháng (sớm hơn đáng kể so với mắt thường sau 12 tháng)', 'Sau 24 tháng', 'Chỉ đánh giá được bằng sinh thiết lặp lại'],
+    ans: 1,
+    exp: 'Theo Rakowska & Rudnicka, trichoscopy phát hiện cải thiện điều trị ở AGA sau 6 tháng, trong khi đánh giá lâm sàng bằng mắt thường thường cần tới 12 tháng (GenDerm, Ch.15.1.3).'
+  },
+  {
+    cat: 'Onychoscopy',
+    q: 'Câu 19: Khi soi onychoscopy một móng chân dày vàng, ly móng phần xa, dấu hiệu nào giúp phân biệt Nấm móng với Ly móng do chấn thương hoặc Vảy nến?',
+    opts: ['Bờ ly móng phẳng nhẵn có viền hồng ban', 'Bờ ly móng hình răng cưa có gai nhọn hướng về gốc móng kèm dải màu aurora borealis', 'Xuất huyết dăm đơn thuần', 'Rỗ móng (pitting) xếp hàng ngang'],
+    ans: 1,
+    exp: 'Gai nhọn hình răng cưa (jagged proximal edge with spikes) và mẫu hình cực quang (aurora borealis) là dấu hiệu đặc trưng của Nấm móng; còn viền hồng ban quanh bờ ly gợi ý Vảy nến móng (GenDerm, Ch.16).'
+  },
+  {
+    cat: 'Onychoscopy',
+    q: 'Câu 20: Bệnh nhân có sọc nâu đen dọc móng tay cái rộng 4,5 mm mới xuất hiện 6 tháng nay. Soi dermoscopy thấy các đường dọc không đều độ dày, không song song, có sắc tố lan ra nếp móng gần (micro-Hutchinson). Hướng xử trí đúng nhất?',
+    opts: ['Trấn an bệnh nhân đây là hoạt hóa sắc tố lành tính', 'Kê thuốc kháng nấm đường uống', 'Chỉ định sinh thiết bản móng / giường móng để loại trừ Melanoma dưới móng', 'Theo dõi thêm 2 năm'],
+    ans: 2,
+    exp: 'Sọc rộng >3 mm, các đường không đều/không song song và dấu hiệu micro-Hutchinson là những dấu hiệu báo động đỏ của Melanoma dưới móng, bắt buộc sinh thiết xác định (Self-Assess, Ch.4).'
+  }
+];
+
+// ==================== STATE & STORAGE ====================
+let state = {
+  doneDays: JSON.parse(localStorage.getItem('derm_done_days') || '[]'),
+  masteredCards: JSON.parse(localStorage.getItem('derm_mastered_cards') || '[]'),
+  bestQuiz: localStorage.getItem('derm_best_quiz') || null
+};
+
+function saveState() {
+  localStorage.setItem('derm_done_days', JSON.stringify(state.doneDays));
+  localStorage.setItem('derm_mastered_cards', JSON.stringify(state.masteredCards));
+  if (state.bestQuiz !== null) localStorage.setItem('derm_best_quiz', state.bestQuiz);
+  updateHeaderStats();
+}
+
+function updateHeaderStats() {
+  document.getElementById('hdr-days').textContent = `Lộ trình: ${state.doneDays.length}/30 ngày`;
+  document.getElementById('hdr-cards').textContent = `Flashcard thuộc: ${state.masteredCards.length}/${FLASHCARDS.length}`;
+  document.getElementById('hdr-quiz').textContent = `Điểm cao nhất: ${state.bestQuiz !== null ? state.bestQuiz + '%' : '--'}`;
+}
+
+// ==================== TABS ====================
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ==================== TAB 1: TOPICS ====================
+let activeTopic = TOPICS[0].id;
+function renderTopics() {
+  const pills = document.getElementById('topic-pills');
+  pills.innerHTML = TOPICS.map(t =>
+    `<button class="topic-pill ${t.id === activeTopic ? 'active' : ''}" onclick="selectTopic('${t.id}')">${t.title}</button>`
+  ).join('');
+  const current = TOPICS.find(t => t.id === activeTopic);
+  document.getElementById('topic-content').innerHTML = current.html;
+}
+function selectTopic(id) {
+  activeTopic = id;
+  renderTopics();
+}
+
+// ==================== TAB 2: LOOKUP ====================
+function renderLookup() {
+  const q = document.getElementById('lookup-search').value.toLowerCase().trim();
+  const cat = document.getElementById('lookup-cat').value;
+  const rows = LOOKUP_DATA.filter(r => {
+    const matchCat = cat === 'all' || r.cat === cat;
+    const matchQ = !q || (r.sign + ' ' + r.dx + ' ' + r.desc).toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+  const tbody = document.getElementById('lookup-tbody');
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);">Không tìm thấy dấu hiệu phù hợp.</td></tr>';
+    return;
+  }
+  const badgeMap = {
+    'U sắc tố': 'b-purple',
+    'U không hắc tố': 'b-amber',
+    'Da liễu tổng quát': 'b-teal',
+    'Trichoscopy': 'b-blue',
+    'Onychoscopy': 'b-red'
+  };
+  tbody.innerHTML = rows.map(r => `
+    <tr>
+      <td><b>${r.sign}</b></td>
+      <td><span class="badge ${badgeMap[r.cat] || 'b-blue'}">${r.cat}</span></td>
+      <td><b>${r.dx}</b></td>
+      <td>${r.desc}</td>
+    </tr>
+  `).join('');
+}
+document.getElementById('lookup-search').addEventListener('input', renderLookup);
+document.getElementById('lookup-cat').addEventListener('change', renderLookup);
+
+// ==================== TAB 3: SCHEDULE ====================
+let activeWeek = 'all';
+document.querySelectorAll('#week-filters .topic-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#week-filters .topic-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeWeek = btn.dataset.week;
+    renderSchedule();
+  });
+});
+
+function renderSchedule() {
+  const list = document.getElementById('schedule-list');
+  const items = SCHEDULE_30.filter(x => activeWeek === 'all' || String(x.w) === activeWeek);
+  list.innerHTML = items.map(x => {
+    const isDone = state.doneDays.includes(x.d);
+    return `
+      <div class="day-item ${isDone ? 'done' : ''}">
+        <input type="checkbox" class="day-check" ${isDone ? 'checked' : ''} onchange="toggleDay(${x.d})">
+        <div style="flex:1;">
+          <div>
+            <span class="badge b-blue">Tuần ${x.w}</span>
+            <span class="badge b-amber">${x.min} phút</span>
+            <strong style="margin-left:6px;">Ngày ${x.d}: ${x.title}</strong>
+          </div>
+          <div class="day-meta">📚 Tài liệu: ${x.ref}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  const pct = Math.round((state.doneDays.length / 30) * 100);
+  document.getElementById('sched-bar').style.width = pct + '%';
+  document.getElementById('sched-label').textContent = `${state.doneDays.length} / 30 ngày (${pct}%)`;
+}
+
+function toggleDay(day) {
+  if (state.doneDays.includes(day)) {
+    state.doneDays = state.doneDays.filter(d => d !== day);
+  } else {
+    state.doneDays.push(day);
+  }
+  saveState();
+  renderSchedule();
+}
+
+function resetSchedule() {
+  if (confirm('Bạn có chắc muốn đặt lại toàn bộ tiến độ 30 ngày?')) {
+    state.doneDays = [];
+    saveState();
+    renderSchedule();
+  }
+}
+
+// ==================== TAB 4: FLASHCARDS ====================
+let fcPool = [...FLASHCARDS];
+let fcIdx = 0;
+let fcFlipped = false;
+
+function filterFlashcards() {
+  const val = document.getElementById('fc-filter').value;
+  if (val === 'all') fcPool = [...FLASHCARDS];
+  else if (val === 'unmastered') fcPool = FLASHCARDS.filter(c => !state.masteredCards.includes(c.id));
+  else fcPool = FLASHCARDS.filter(c => c.cat === val);
+  fcIdx = 0;
+  fcFlipped = false;
+  renderFlashcard();
+}
+
+function shuffleFlashcards() {
+  fcPool.sort(() => Math.random() - 0.5);
+  fcIdx = 0;
+  fcFlipped = false;
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  const catEl = document.getElementById('fc-cat');
+  const sideEl = document.getElementById('fc-side');
+  const bodyEl = document.getElementById('fc-body');
+  const cntEl = document.getElementById('fc-counter');
+
+  if (!fcPool.length) {
+    catEl.textContent = 'Hoàn thành';
+    sideEl.textContent = '';
+    bodyEl.innerHTML = '<div class="flash-q">Bạn đã thuộc toàn bộ thẻ trong bộ lọc này! 🎉</div>';
+    cntEl.textContent = '0 thẻ';
+    return;
+  }
+  const c = fcPool[fcIdx];
+  const mastered = state.masteredCards.includes(c.id);
+  catEl.textContent = c.cat + (mastered ? ' ✓' : '');
+  sideEl.textContent = fcFlipped ? 'Mặt sau (Đáp án)' : 'Mặt trước (Nhấp để lật)';
+  if (!fcFlipped) {
+    bodyEl.innerHTML = `<div class="flash-q">${c.q}</div>`;
+  } else {
+    bodyEl.innerHTML = `<div class="flash-a">${c.a.replace(/\n/g, '<br>')}</div>`;
+  }
+  cntEl.textContent = `Thẻ ${fcIdx + 1} / ${fcPool.length} • Tổng đã thuộc: ${state.masteredCards.length}/${FLASHCARDS.length}`;
+}
+
+function flipCard() {
+  if (!fcPool.length) return;
+  fcFlipped = !fcFlipped;
+  renderFlashcard();
+}
+function nextCard() {
+  if (!fcPool.length) return;
+  fcIdx = (fcIdx + 1) % fcPool.length;
+  fcFlipped = false;
+  renderFlashcard();
+}
+function prevCard() {
+  if (!fcPool.length) return;
+  fcIdx = (fcIdx - 1 + fcPool.length) % fcPool.length;
+  fcFlipped = false;
+  renderFlashcard();
+}
+function markCard(isMastered) {
+  if (!fcPool.length) return;
+  const id = fcPool[fcIdx].id;
+  if (isMastered && !state.masteredCards.includes(id)) state.masteredCards.push(id);
+  if (!isMastered) state.masteredCards = state.masteredCards.filter(x => x !== id);
+  saveState();
+  nextCard();
+}
+
+// ==================== TAB 5: QUIZ ====================
+let quizPool = [];
+let qIdx = 0;
+let qScore = 0;
+let qAnswered = false;
+
+function showQuizSetup() {
+  document.getElementById('quiz-setup').style.display = 'block';
+  document.getElementById('quiz-active').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'none';
+}
+
+function startQuiz() {
+  const cat = document.getElementById('quiz-cat').value;
+  quizPool = cat === 'all' ? [...QUIZ_DATA] : QUIZ_DATA.filter(q => q.cat === cat);
+  quizPool.sort(() => Math.random() - 0.5);
+  qIdx = 0;
+  qScore = 0;
+  document.getElementById('quiz-setup').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'none';
+  document.getElementById('quiz-active').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  qAnswered = false;
+  const item = quizPool[qIdx];
+  document.getElementById('q-cat-badge').textContent = item.cat;
+  document.getElementById('q-progress').textContent = `Câu ${qIdx + 1} / ${quizPool.length}`;
+  document.getElementById('q-text').textContent = item.q;
+  const imgBox = document.getElementById('q-img-box');
+  if (item.img) {
+    imgBox.style.display = 'block';
+    imgBox.innerHTML = `<img src="${item.img}" alt="Dermoscopy" onclick="openLightbox('${item.img}', 'Hình ảnh minh họa tình huống (nhấp để phóng to)')">`;
+  } else {
+    imgBox.style.display = 'none';
+    imgBox.innerHTML = '';
+  }
+  document.getElementById('q-explain').style.display = 'none';
+  document.getElementById('q-next-btn').style.display = 'none';
+
+  const optsEl = document.getElementById('q-options');
+  optsEl.innerHTML = item.opts.map((opt, idx) =>
+    `<button class="opt-btn" onclick="selectAnswer(${idx})">${String.fromCharCode(65 + idx)}. ${opt}</button>`
+  ).join('');
+}
+
+function selectAnswer(idx) {
+  if (qAnswered) return;
+  qAnswered = true;
+  const item = quizPool[qIdx];
+  const btns = document.querySelectorAll('#q-options .opt-btn');
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === item.ans) b.classList.add('correct');
+    else if (i === idx) b.classList.add('wrong');
+  });
+  if (idx === item.ans) qScore++;
+
+  const exp = document.getElementById('q-explain');
+  exp.innerHTML = `<b>${idx === item.ans ? '✓ Chính xác!' : '✗ Chưa chính xác.'}</b><br>${item.exp}`;
+  exp.style.display = 'block';
+
+  const nextBtn = document.getElementById('q-next-btn');
+  nextBtn.textContent = qIdx === quizPool.length - 1 ? 'Xem kết quả →' : 'Câu tiếp theo →';
+  nextBtn.style.display = 'inline-flex';
+}
+
+function nextQuestion() {
+  if (qIdx < quizPool.length - 1) {
+    qIdx++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function finishQuiz() {
+  document.getElementById('quiz-active').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'block';
+  const pct = Math.round((qScore / quizPool.length) * 100);
+  document.getElementById('q-score-big').textContent = `${qScore} / ${quizPool.length} (${pct}%)`;
+  let msg = '';
+  if (pct >= 85) msg = 'Xuất sắc! Bạn đã nắm vững hệ thống dấu hiệu dermoscopy, trichoscopy và onychoscopy để áp dụng tự tin tại phòng khám.';
+  else if (pct >= 65) msg = 'Khá tốt! Hãy ôn lại các thẻ Flashcard chưa thuộc ở phần 4 để củng cố thêm những dấu hiệu dễ nhầm lẫn.';
+  else msg = 'Bạn nên đọc lại phần Hệ thống kiến thức (Tab 1) và làm Flashcard trước khi thi lại để đạt kết quả cao hơn.';
+  document.getElementById('q-feedback').textContent = msg;
+
+  if (state.bestQuiz === null || pct > Number(state.bestQuiz)) {
+    state.bestQuiz = pct;
+    saveState();
+  }
+}
+
+// ==================== ATLAS CHẨN ĐOÁN PHÂN BIỆT & PHÂN TÍCH DẤU HIỆU ====================
+const ATLAS_GROUPS = [
+  {
+    id: 'g1',
+    name: 'Nhóm 1: Tổn thương sắc tố & U mạch (Phân biệt Lành vs Melanoma)',
+    ddxRule: 'Tư duy phân biệt: Kiểm tra đối xứng 2 trục + số lượng màu sắc. Common nevus có mạng lưới đều/đối xứng; Melanoma kinh điển bất đối xứng + blue-white veil; Amelanotic melanoma thiếu sắc tố nhưng có mạch máu đa hình thái; Hemangioma có hồ đỏ tím ngăn cách bởi vách trắng (không có mạng lưới hay mạch phân nhánh).',
+    items: [
+      { img: 'images_hoc_tap/common_nevus_1.jpeg', title: 'Common Nevus (Nốt ruồi thông thường)', ref: 'MCU 2020, tr.33',
+        signs: 'Mạng lưới sắc tố nâu mảnh đều, lỗ lưới đồng kích thước, nhạt dần ra ngoại vi, đối xứng 2 trục.',
+        ddx: 'Phân biệt Melanoma: không có blue-white veil, không có vệt tỏa tia bất đối xứng.' },
+      { img: 'images_hoc_tap/spitz_reed_1.jpeg', title: 'Spitz / Reed Nevus', ref: 'MCU 2020, tr.43',
+        signs: 'Mẫu hình tia sao (starburst) hoặc cầu sắc tố xếp đều 360° quanh chu vi, trung tâm sẫm đồng nhất.',
+        ddx: 'Phân biệt Melanoma dạng Spitz: nếu gặp ở người >30 tuổi vẫn chỉ định cắt bỏ sinh thiết.' },
+      { img: 'images_hoc_tap/melanoma_1.jpeg', title: 'Melanoma kinh điển', ref: 'MCU 2020, tr.58',
+        signs: 'Bất đối xứng màu/cấu trúc, mạng lưới không điển hình (lỗ lưới không đều, đường dày), màn sương xanh trắng (khoanh trắng).',
+        ddx: 'Phân biệt Nevus loạn sản & SK sắc tố: tìm cấu trúc xanh-trắng và ≥2/3 tiêu chuẩn 3-Point Checklist.' },
+      { img: 'images_hoc_tap/amelanotic_melanoma_1.jpeg', title: 'Amelanotic Melanoma', ref: 'MCU 2020, tr.80',
+        signs: 'Thiếu sắc tố melanin, nền hồng sữa (milky-red areas), mạch máu đa hình thái (chấm + tuyến không đều + xoắn nút).',
+        ddx: 'Phân biệt BCC không sắc tố & U hạt sinh mủ: BCC có mạch phân nhánh sắc nét; Amelanotic melanoma có mạch đa hình thái.' },
+      { img: 'images_hoc_tap/hemangioma_1.jpeg', title: 'U mạch máu (Hemangioma)', ref: 'MCU 2020, tr.94',
+        signs: 'Các hồ màu đỏ – tím (red-blue lacunae) bờ rõ ngăn cách bởi vách xơ trắng, không có cấu trúc sắc tố.',
+        ddx: 'Phân biệt Melanoma nốt / BCC sắc tố: hồ mạch đồng nhất không có mạch máu phân nhánh bên trong.' }
+    ]
+  },
+  {
+    id: 'g2',
+    name: 'Nhóm 2: U da không hắc tố & Tổn thương sừng hóa',
+    ddxRule: 'Tư duy phân biệt: SK có nút sừng & lỗ giả nang (soi không phân cực); Dermatofibroma có sẹo trắng trung tâm + lưới ngoại vi; BCC có mạch arborizing + tổ xanh xám; AK có mẫu hình dâu tây; Bowen/SCC có mạch cầu thận xếp cụm / vòng trắng quanh nang.',
+    items: [
+      { img: 'images_hoc_tap/seborrheic_keratosis_1.jpeg', title: 'Dày sừng tiết bã (SK)', ref: 'MCU 2020, tr.89',
+        signs: 'Nút sừng giả nang (milia-like), lỗ giả nang (comedo-like), kẽ nứt & gờ dạng não (fissures and ridges).',
+        ddx: 'Phân biệt Melanoma & BCC sắc tố: không có mạng lưới sắc tố thật, rõ nhất dưới ánh sáng không phân cực.' },
+      { img: 'images_hoc_tap/dermatofibroma_1.jpeg', title: 'Dermatofibroma', ref: 'MCU 2020, tr.96',
+        signs: 'Vùng trắng không cấu trúc dạng sẹo ở trung tâm, bao quanh bởi mạng lưới sắc tố nâu mảnh đều ở ngoại vi.',
+        ddx: 'Phân biệt Nevus & Melanoma thoái triển: sẹo trắng trung tâm đặc hiệu kèm dấu hiệu Fitzpatrick lâm sàng (+).' },
+      { img: 'images_hoc_tap/bcc_1.jpeg', title: 'Ung thư biểu mô tế bào đáy (BCC)', ref: 'MCU 2020, tr.103',
+        signs: 'Mạch máu phân nhánh sắc nét (arborizing vessels) nằm nông, nền hồng, có thể kèm tổ xanh xám / lá phong.',
+        ddx: 'Phân biệt SCC & Amelanotic melanoma: BCC không có khối keratin trung tâm hay vòng trắng quanh nang.' },
+      { img: 'images_hoc_tap/actinic_keratosis_1.jpeg', title: 'Dày sừng ánh sáng (Actinic Keratosis)', ref: 'MCU 2020, tr.110',
+        signs: 'Mẫu hình dâu tây (strawberry pattern): nền hồng ban giả mạng lưới bao quanh lỗ nang lông trắng/vàng giãn.',
+        ddx: 'Phân biệt Lentigo maligna (trên mặt): AK có vảy bề mặt và nút sừng nang lông trắng, không có sắc tố xám quanh nang.' },
+      { img: 'images_hoc_tap/scc_bowen_1.jpeg', title: 'Bệnh Bowen / SCC', ref: 'MCU 2020, tr.112',
+        signs: 'Mạch máu cầu thận (glomerular) xếp cụm, vảy vàng trắng (Bowen); vòng trắng quanh nang + khối keratin (SCC xâm lấn).',
+        ddx: 'Phân biệt Vảy nến & BCC: Bowen mạch cầu thận xếp cụm trên mảng đơn độc; Vảy nến chấm đỏ đều trên nhiều mảng.' }
+    ]
+  },
+  {
+    id: 'g3',
+    name: 'Nhóm 3: Mảng hồng ban tróc vảy (Vảy nến vs Chàm vs Lichen phẳng vs Vảy phấn hồng)',
+    ddxRule: 'Tư duy phân biệt (Inflammoscopy): Vảy nến = chấm đỏ ĐỒNG ĐỀU + vảy TRẮNG; Chàm = chấm đỏ TỤ CỤM + vảy VÀNG; Lichen phẳng = vân WICKHAM trắng ngà; Vảy phấn hồng = vảy VÒNG CỔ ÁO (collarette) bờ trong.',
+    items: [
+      { img: 'images_hoc_tap/psoriasis_1.jpeg', title: 'Vảy nến (Psoriasis)', ref: 'MCU 2020, tr.125',
+        signs: 'Chấm đỏ (dotted vessels) kích thước đồng đều phân bố đều khắp nền hồng nhạt + vảy trắng bạc.',
+        ddx: 'Phân biệt Chàm & Bowen: chấm đỏ đều toàn bộ sang thương; cạo vảy dễ thấy dấu giọt sương máu.' },
+      { img: 'images_hoc_tap/eczema_1.jpeg', title: 'Viêm da cơ địa / Chàm (Eczema)', ref: 'MCU 2020, tr.126',
+        signs: 'Chấm đỏ phân bố thành cụm rải rác không đều (patchy), vảy/mài tiết dịch màu vàng (yellow serocrusts).',
+        ddx: 'Phân biệt Vảy nến: chấm đỏ không đều (tụ cụm) và vảy vàng thay vì vảy trắng bạc.' },
+      { img: 'images_hoc_tap/lichen_planus_1.jpeg', title: 'Lichen phẳng (Lichen planus)', ref: 'MCU 2020, tr.127',
+        signs: 'Vân Wickham (Wickham striae) trắng ngà dạng mạng lưới hoặc hoa dương xỉ trên nền sẩn tím, mạch tuyến ngoại vi.',
+        ddx: 'Phân biệt Vảy nến & Chàm: vân Wickham là dấu hiệu đặc hiệu gần như tuyệt đối cho Lichen phẳng.' },
+      { img: 'images_hoc_tap/pityriasis_rosea_1.jpeg', title: 'Vảy phấn hồng (Pityriasis rosea)', ref: 'MCU 2020, tr.128',
+        signs: 'Nền màu vàng hồng, chấm đỏ rải rác thưa thớt và vảy trắng mịn xếp vòng cổ áo (collarette scale) ở bờ trong.',
+        ddx: 'Phân biệt Nấm da thân & Giang mai II: vảy vòng cổ áo đặc trưng hướng tâm.' }
+    ]
+  },
+  {
+    id: 'g4',
+    name: 'Nhóm 4: Bệnh da vùng mặt, U hạt, Rối loạn sắc tố & Ký sinh/Virus',
+    ddxRule: 'Tư duy phân biệt: Rosacea nổi bật mạch đa giác; U hạt có nền vàng cam; Bạch biến mất hoàn toàn sắc tố (khác Lang ben có vảy nếp da); Ghẻ có tam giác nâu cuối đường hầm; U mềm lây có lỗ rốn trắng vàng + mạch vòng hoa.',
+    items: [
+      { img: 'images_hoc_tap/rosacea_1.jpeg', title: 'Trứng cá đỏ (Rosacea)', ref: 'MCU 2020, tr.133',
+        signs: 'Mạch máu đa giác (polygonal vessels) nối thành mạng lưới trên nền hồng ban, có thể thấy đuôi Demodex.',
+        ddx: 'Phân biệt Lupus đỏ mặt & Viêm da tiết bã: mạch đa giác rõ, ít vảy vàng nhờn.' },
+      { img: 'images_hoc_tap/granulomatous_1.jpeg', title: 'Bệnh da u hạt (Sarcoidosis / Lao da)', ref: 'MCU 2020, tr.131',
+        signs: 'Vùng không cấu trúc màu vàng cam (yellow-orange) kèm mạch máu tuyến phân nhánh sắc nét.',
+        ddx: 'Phân biệt Lupus đĩa & BCC: màu vàng cam tương ứng thâm nhiễm u hạt trung bì (rõ hơn khi ấn nhẹ kính).' },
+      { img: 'images_hoc_tap/vitiligo_1.jpeg', title: 'Bạch biến (Vitiligo)', ref: 'GenDerm, tr.144',
+        signs: 'Vùng trắng sữa mất hoàn toàn mạng lưới sắc tố, có thể thấy mạng lưới đảo ngược hoặc lông bạc (leukotrichia).',
+        ddx: 'Phân biệt Lang ben & Vảy phấn trắng: Lang ben còn sắc tố mờ và có vảy mịn tập trung dọc nếp da.' },
+      { img: 'images_hoc_tap/scabies_2.jpeg', title: 'Bệnh ghẻ (Scabies)', ref: 'MCU 2020, tr.145',
+        signs: 'Đường hầm trắng ngoằn ngoèo và dấu hiệu máy bay / tam giác nâu sẫm (đầu cái ghẻ) ở đầu đường hầm.',
+        ddx: 'Phân biệt Sẩn ngứa & Chàm: phát hiện trực tiếp ký sinh trùng không cần cạo da.' },
+      { img: 'images_hoc_tap/molluscum_1.jpeg', title: 'U mềm lây (Molluscum contagiosum)', ref: 'MCU 2020, tr.148',
+        signs: 'Khối tròn/đa thùy màu trắng vàng ở trung tâm bao quanh bởi mạch máu vòng hoa (crown vessels) ở rìa.',
+        ddx: 'Phân biệt Mụn cóc & U tuyến bã: mạch vòng hoa không cắt ngang qua trung tâm khối trắng vàng.' }
+    ]
+  },
+  {
+    id: 'g5',
+    name: 'Nhóm 5: Trichoscopy – Rụng tóc KHÔNG SẸO (Còn lỗ nang lông)',
+    ddxRule: 'Tư duy phân biệt: Đều còn lỗ nang lông. AGA = không đều đường kính >20% + tóc tơ >10% (trán > chẩm); AA = tóc chấm than + chấm vàng tụ cụm + chấm đen; TTM = tóc gãy nhiều độ dài + tóc ngọn lửa + chữ V; Nấm da đầu = tóc dấu phẩy + vặn nút chai + mã Morse.',
+    items: [
+      { img: 'images_hoc_tap/aga_1.jpeg', title: 'Rụng tóc nội tiết tố (AGA)', ref: 'MCU 2020, tr.159',
+        signs: 'Không đồng nhất đường kính thân tóc (>20%), tóc tơ >10%, đơn vị nang 1–2 sợi, dấu hiệu quanh nang tóc (khoanh đỏ).',
+        ddx: 'Phân biệt Rụng tóc telogen (TE): TE có đường kính đồng đều và không có sự khác biệt giữa vùng trán – chẩm.' },
+      { img: 'images_hoc_tap/alopecia_areata_1.jpeg', title: 'Rụng tóc từng mảng (AA)', ref: 'MCU 2020, tr.163',
+        signs: 'Tóc chấm than (sao vàng), tóc thuôn (mũi tên đen), chấm vàng tụ cụm (khoanh đỏ), tóc đuôi lợn (mũi tên đỏ).',
+        ddx: 'Phân biệt Tật nhổ tóc (TTM): AA có tóc gãy cùng một độ cao và chấm vàng phân bố đều.' },
+      { img: 'images_hoc_tap/trichotillomania_1.jpeg', title: 'Tật nhổ tóc (Trichotillomania)', ref: 'MCU 2020, tr.165',
+        signs: 'Tóc gãy ở nhiều độ dài khác nhau, tóc móc câu (mũi tên đỏ), dấu hiệu chữ V (khoanh vàng), tóc ngọn lửa, hoa tulip.',
+        ddx: 'Phân biệt AA & Nấm da đầu: chấn thương kéo cơ học đa dạng hình thái, không có tóc chấm than hay tóc dấu phẩy.' },
+      { img: 'images_hoc_tap/tinea_capitis_1.jpeg', title: 'Nấm da đầu (Tinea capitis)', ref: 'MCU 2020, tr.166',
+        signs: 'Tóc dấu phẩy (comma hairs – mũi tên vàng), tóc vặn nút chai, tóc mã Morse, tóc zíc-zắc kèm vảy da đầu.',
+        ddx: 'Phân biệt AA & TTM: tóc mã Morse/zíc-zắc gợi ý Microsporum; tóc vặn nút chai ưu thế ở Trichophyton.' }
+    ]
+  },
+  {
+    id: 'g6',
+    name: 'Nhóm 6: Trichoscopy – Rụng tóc CÓ SẸO NGUYÊN PHÁT (Mất lỗ nang lông)',
+    ddxRule: 'Tư duy phân biệt: Đều có vùng trắng/hồng mất lỗ nang lông. LPP/FFA (lympho) = vảy ống trắng bạc ôm gốc tóc; DLE (lympho) = nút sừng lớn + chấm đỏ (tiên lượng tốt); FD (trung tính) = túm tóc 5–20 sợi; Dissecting cellulitis = chấm vàng 3D + nền đỏ.',
+    items: [
+      { img: 'images_hoc_tap/lichen_planopilaris_1.jpeg', title: 'Lichen planopilaris (LPP)', ref: 'MCU 2020, tr.169',
+        signs: 'Vùng trắng/hồng trắng mất hoàn toàn lỗ nang lông (mũi tên) kèm vảy ống trắng bạc ôm gốc tóc (khoanh tròn).',
+        ddx: 'Phân biệt DLE & AGA: có vảy ống quanh nang và mất lỗ nang; chọn vùng có vảy ống để sinh thiết.' },
+      { img: 'images_hoc_tap/dle_1.jpeg', title: 'Lupus ban đỏ dạng đĩa (DLE)', ref: 'MCU 2020, tr.170',
+        signs: 'Nút sừng nang lông lớn (chấm vàng to), mạch máu phân nhánh dày ngoằn ngoèo, vùng trắng teo da mất lỗ nang.',
+        ddx: 'Phân biệt LPP: DLE có nút sừng lớn, mạch phân nhánh dày và chấm đỏ nang lông (tiên lượng hồi phục tốt).' },
+      { img: 'images_hoc_tap/folliculitis_decalvans_1.jpeg', title: 'Viêm nang lông trụi tóc (FD)', ref: 'MCU 2020, tr.171',
+        signs: 'Túm tóc 5–20 sợi chui ra từ 1 lỗ nang lông giãn rộng, vảy vàng quanh nang, mụn mủ, tăng sản hình sao.',
+        ddx: 'Phân biệt LPP: sự hiện diện của túm tóc >5 sợi và mụn mủ nang lông tái phát.' },
+      { img: 'images_hoc_tap/dissecting_cellulitis_1.jpeg', title: 'Viêm mô tế bào bóc tách da đầu', ref: 'MCU 2020, tr.172',
+        signs: 'Nền đỏ viêm hoạt động, chấm vàng 3D (bong bóng xà phòng), chấm đen, vảy vàng và vùng mất lỗ nang.',
+        ddx: 'Phân biệt AA & FD: giai đoạn sớm còn chấm vàng 3D/chấm đen có thể hồi phục nếu điều trị kịp thời.' }
+    ]
+  },
+  {
+    id: 'g7',
+    name: 'Nhóm 7: Onychoscopy – Bệnh lý móng & Sọc sắc tố móng',
+    ddxRule: 'Tư duy phân biệt: Vảy nến móng = viền hồng ban quanh bờ ly + dấu giọt dầu; Nấm móng = bờ ly răng cưa nhọn + aurora borealis; Melanonychia lành = sọc song song đều màu; Melanoma dưới móng = sọc >3 mm không đều + dấu Hutchinson; Tụ máu = khối đỏ tím đen bờ tròn di chuyển ra xa.',
+    items: [
+      { img: 'images_hoc_tap/nail_psoriasis_1.jpeg', title: 'Vảy nến móng (Nail psoriasis)', ref: 'GenDerm, tr.265',
+        signs: 'Rỗ móng (pitting), mảng màu cá hồi / dấu giọt dầu (salmon patch), ly móng có viền hồng ban bao quanh.',
+        ddx: 'Phân biệt Nấm móng: bờ ly móng của vảy nến phẳng/nhẵn kèm viền hồng ban, không có gai răng cưa.' },
+      { img: 'images_hoc_tap/onychomycosis_1.jpeg', title: 'Nấm móng (Onychomycosis)', ref: 'GenDerm, tr.271',
+        signs: 'Bờ ly móng hình răng cưa có gai nhọn hướng về gốc móng (spikes) và vân dọc trắng vàng aurora borealis.',
+        ddx: 'Phân biệt Ly móng chấn thương & Vảy nến: gai nhọn hướng gốc móng rất đặc hiệu cho nấm xâm nhập.' },
+      { img: 'images_hoc_tap/melanonychia_1.jpeg', title: 'Sọc sắc tố móng (Melanonychia)', ref: 'GenDerm, tr.274',
+        signs: 'Đánh giá chiều rộng (>3 mm?), tính song song, độ đều màu sắc/độ dày các đường dọc và dấu hiệu Hutchinson.',
+        ddx: 'Phân biệt Nevus vs Melanoma dưới móng: đường không song song, không đều + micro-Hutchinson → sinh thiết.' },
+      { img: 'images_hoc_tap/subungual_hematoma_1.jpeg', title: 'Xuất huyết dưới móng (Subungual hematoma)', ref: 'GenDerm, tr.272',
+        signs: 'Khối màu đỏ – tím – đen đồng nhất, bờ tròn rõ, thường có các giọt máu vệ tinh nhỏ ở ngoại vi.',
+        ddx: 'Phân biệt Melanoma dưới móng: không có đường sọc dọc kéo dài tới nếp móng gần, di chuyển dần ra đầu móng.' }
+    ]
+  }
+];
+
+let activeAtlasGroup = 'all';
+document.querySelectorAll('#atlas-filters .topic-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#atlas-filters .topic-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeAtlasGroup = btn.dataset.acat;
+    renderAtlas();
+  });
+});
+
+function renderAtlas() {
+  const wrap = document.getElementById('atlas-groups-wrap');
+  const groups = ATLAS_GROUPS.filter(g => activeAtlasGroup === 'all' || g.id === activeAtlasGroup);
+  wrap.innerHTML = groups.map(g => `
+    <div style="margin-top:22px; padding-top:16px; border-top:2px solid var(--border);">
+      <h3 style="color:var(--primary); margin:0 0 8px;">${g.name}</h3>
+      <div class="info-box teal" style="margin-bottom:14px; font-size:0.9rem;">
+        <b>💡 ${g.ddxRule}</b>
+      </div>
+      <div class="atlas-grid">
+        ${g.items.map(a => {
+          const fullCap = `${a.title} (${a.ref}) — Dấu hiệu: ${a.signs} | Phân biệt: ${a.ddx}`;
+          return `
+            <div class="atlas-card" onclick="openLightbox('${a.img}', '${fullCap.replace(/'/g, "\\'")}')">
+              <img src="${a.img}" alt="${a.title}" loading="lazy">
+              <div class="atlas-cap">
+                <b>${a.title}</b>
+                <span class="badge b-blue" style="margin-bottom:6px;">${a.ref}</span>
+                <div style="font-size:0.82rem; color:var(--text); margin-bottom:4px;"><b>Dấu hiệu:</b> ${a.signs}</div>
+                <div style="font-size:0.81rem; color:var(--accent);"><b>Phân biệt:</b> ${a.ddx}</div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function openLightbox(src, cap) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lb-cap').textContent = cap;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+
+// Attach representative images to matching Quiz questions
+const QUIZ_IMG_MAP = {
+  2: 'images_hoc_tap/bcc_1.jpeg',
+  4: 'images_hoc_tap/dermatofibroma_1.jpeg',
+  5: 'images_hoc_tap/psoriasis_1.jpeg',
+  6: 'images_hoc_tap/lichen_planus_1.jpeg',
+  7: 'images_hoc_tap/granulomatous_1.jpeg',
+  8: 'images_hoc_tap/molluscum_1.jpeg',
+  9: 'images_hoc_tap/vitiligo_1.jpeg',
+  11: 'images_hoc_tap/aga_1.jpeg',
+  12: 'images_hoc_tap/alopecia_areata_1.jpeg',
+  13: 'images_hoc_tap/trichotillomania_1.jpeg',
+  14: 'images_hoc_tap/tinea_capitis_1.jpeg',
+  15: 'images_hoc_tap/lichen_planopilaris_1.jpeg',
+  16: 'images_hoc_tap/dle_1.jpeg',
+  18: 'images_hoc_tap/onychomycosis_1.jpeg',
+  19: 'images_hoc_tap/melanonychia_1.jpeg'
+};
+Object.keys(QUIZ_IMG_MAP).forEach(k => { if (QUIZ_DATA[k]) QUIZ_DATA[k].img = QUIZ_IMG_MAP[k]; });
+
+// ==================== INIT ====================
+updateHeaderStats();
+renderTopics();
+renderLookup();
+renderSchedule();
+renderFlashcard();
+renderAtlas();
+</script>
+</body>
+</html>
