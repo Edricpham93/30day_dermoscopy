@@ -458,7 +458,8 @@
     <button class="tab-btn" data-tab="schedule">3. Lộ trình 30 ngày</button>
     <button class="tab-btn" data-tab="flashcards">4. Ôn tập Flashcard</button>
     <button class="tab-btn" data-tab="quiz">5. Tự kiểm tra (20 câu)</button>
-    <button class="tab-btn" data-tab="atlas">6. Atlas hình ảnh</button>
+    <button class="tab-btn" data-tab="atlas">6. Atlas chẩn đoán phân biệt</button>
+    <button class="tab-btn" data-tab="repo" onclick="loadRepoFrame()">7. Kho dữ liệu (2.572 ảnh)</button>
   </div>
 </nav>
 
@@ -619,6 +620,20 @@
         <button class="topic-pill" data-acat="g7">7. Bệnh lý móng</button>
       </div>
       <div id="atlas-groups-wrap"></div>
+    </div>
+  </section>
+
+  <!-- TAB 7: KHO DỮ LIỆU 2.572 HÌNH ẢNH -->
+  <section id="tab-repo" class="panel">
+    <div class="card" style="padding:14px 16px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+        <div>
+          <h2 style="margin:0;">Kho Dữ Liệu Đối Chiếu Bệnh (2.572 hình từ 5 giáo trình)</h2>
+          <span style="font-size:0.86rem; color:var(--muted);">Tìm kiếm theo từ khóa Việt/Anh, lọc theo 10 nhóm bệnh cảnh và từng đầu sách.</span>
+        </div>
+        <a href="kho_anh/Kho_Du_Lieu_Hinh_Anh_Dermoscopy.html" target="_blank" class="btn btn-primary btn-sm" style="text-decoration:none;">Mở toàn màn hình ↗</a>
+      </div>
+      <iframe id="repo-frame" data-src="kho_anh/Kho_Du_Lieu_Hinh_Anh_Dermoscopy.html" style="width:100%; height:78vh; border:1px solid var(--border); border-radius:10px; background:#f8fafc;"></iframe>
     </div>
   </section>
 </main>
@@ -1528,6 +1543,11 @@ const QUIZ_IMG_MAP = {
   19: 'images_hoc_tap/melanonychia_1.jpeg'
 };
 Object.keys(QUIZ_IMG_MAP).forEach(k => { if (QUIZ_DATA[k]) QUIZ_DATA[k].img = QUIZ_IMG_MAP[k]; });
+
+function loadRepoFrame() {
+  const f = document.getElementById('repo-frame');
+  if (f && !f.src) f.src = f.dataset.src;
+}
 
 // ==================== INIT ====================
 updateHeaderStats();
